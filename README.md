@@ -1,6 +1,6 @@
 [![CI](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml)
 [![Release](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-v0.2.1-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.2.1)
+[![Version](https://img.shields.io/badge/version-v0.2.2-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.2.2)
 [![macOS][mac-shield]][mac-url]
 [![Swift][swift-shield]][swift-url]
 [![Finder][finder-shield]][finder-url]
@@ -133,7 +133,7 @@ development, image processing, and Finder integration.
 
 ## Releases
 
-Push a tag such as `v0.2.1` after CI passes on main. The release workflow runs CI again,
+Push a tag such as `v0.2.2` after CI passes on main. The release workflow runs CI again,
 builds a universal DMG, checks the mounted app and extension, and publishes a private
 prerelease with SHA-256 checksums. For a local package, run `scripts/package.sh`
 after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.

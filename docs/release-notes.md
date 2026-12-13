@@ -1,4 +1,4 @@
-**New in 0.2.1** — Guava appears in color in the app and tool catalog and in monochrome in the menu bar and Finder Quick Actions.
+**New in 0.2.2** — Guava appears in color in the app and tool catalog and in monochrome in the menu bar and Finder Quick Actions.
 
 **Development build for macOS 14 and later (Apple silicon and Intel).** This app uses an ad hoc signature and has not been notarized by Apple. Gatekeeper may block it when downloaded. You can build from source with Xcode instead.
 
