@@ -1,0 +1,8 @@
+---
+name: mactoolbox-dev
+description: Build, test, or troubleshoot the MacToolbox Xcode project and its embedded macOS extension.
+---
+
+Run `./build.sh test` and `./build.sh -configuration Release build` from the repository root. The wrapper selects Xcode’s SDK and clears compiler overrides inherited from Nix shells. If the build fails before compiling, check the selected Xcode path in the wrapper.
+
+The shared MacToolbox scheme builds the app, embeds TransformAction, and runs TransformTests against TransformCore. Add new Swift sources to the corresponding target in the project. Check the final bundle with `codesign --verify --deep --strict build/Build/Products/Release/MacToolbox.app`. Local signing is for development. Keep personal signing settings out of the project.

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleDisplayName</key><string>transform</string>
+<key>NSExtension</key><dict>
+<key>NSExtensionPointIdentifier</key><string>com.apple.ui-services</string>
+<key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).ActionViewController</string>
+<key>NSExtensionAttributes</key><dict>
+<key>NSExtensionServiceRoleType</key><string>NSExtensionServiceRoleTypeEditor</string>
+<key>NSExtensionServiceAllowsFinderPreviewItem</key><true/>
+<key>NSExtensionServiceFinderPreviewLabel</key><string>transform</string>
+<key>NSExtensionServiceFinderPreviewIconName</key><string>Transform</string>
+<key>NSExtensionServiceTouchBarIconName</key><string>Transform</string>
+<key>NSExtensionActivationRule</key>
+<string>SUBQUERY(extensionItems, $i, $i.attachments.@count &gt; 0 AND SUBQUERY($i.attachments, $a, ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.jpeg" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.png" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.heic" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.heif" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.tiff" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.avif").@count == $i.attachments.@count).@count == 1 AND extensionItems.@count == 1</string>
+</dict></dict></dict></plist>
