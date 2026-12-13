@@ -39,26 +39,32 @@ final class ActionModel: ObservableObject {
         inputs = (context.inputItems.first as? NSExtensionItem)?.attachments ?? []
         work = Task {
             do {
-                let dir = try FileManager.default.url(for: .itemReplacementDirectory, in: .userDomainMask,
+                let dir = try FileManager.default.url(
+                    for: .itemReplacementDirectory, in: .userDomainMask,
                     appropriateFor: FileManager.default.homeDirectoryForCurrentUser, create: true)
                 folder = dir
                 for (i, provider) in inputs.enumerated() {
                     if Task.isCancelled { return }
                     progress = "Reading \(i+1) of \(inputs.count)…"
                     do {
-                        let file = try await Self.stage(provider, in: dir.appendingPathComponent("Inputs").appendingPathComponent(String(i)))
+                        let file = try await Self.stage(
+                            provider, in: dir.appendingPathComponent("Inputs").appendingPathComponent(String(i)))
                         let photo = try Photo(file)
                         if files.isEmpty {
                             name = inputs.count == 1 ? file.lastPathComponent : "\(inputs.count) images"
                             width = photo.width
                             height = photo.height
-                            size = "\(width) × \(height)  ·  " + ByteCountFormatter.string(fromByteCount: Int64(photo.bytes), countStyle: .file)
+                            size =
+                                "\(width) × \(height)  ·  "
+                                + ByteCountFormatter.string(fromByteCount: Int64(photo.bytes), countStyle: .file)
                             if inputs.count > 1 { size = "First image  ·  " + size }
                             preview = await Task.detached { photo.preview() }.value
                         }
                         formats.insert(photo.format)
                         files.append(file)
-                    } catch { problems.append("\(provider.suggestedName ?? "Item \(i+1)") — \(error.localizedDescription)") }
+                    } catch {
+                        problems.append("\(provider.suggestedName ?? "Item \(i+1)") — \(error.localizedDescription)")
+                    }
                 }
             } catch { problems.append(error.localizedDescription) }
             if files.isEmpty { finished = true }
@@ -85,7 +91,7 @@ final class ActionModel: ObservableObject {
         guard progress.isEmpty, let folder, !finished else { return }
         progress = "Preparing…"
         work = Task {
-            for (i,file) in files.enumerated() {
+            for (i, file) in files.enumerated() {
                 if Task.isCancelled { return }
                 progress = "Processing \(i+1) of \(files.count)…"
                 do {
@@ -98,7 +104,9 @@ final class ActionModel: ObservableObject {
                     if Task.isCancelled { return }
                     let provider = NSItemProvider()
                     provider.suggestedName = output.lastPathComponent
-                    provider.registerFileRepresentation(forTypeIdentifier: type, fileOptions: [.openInPlace], visibility: .all) { done in
+                    provider.registerFileRepresentation(
+                        forTypeIdentifier: type, fileOptions: [.openInPlace], visibility: .all
+                    ) { done in
                         done(output, false, nil)
                         return nil
                     }
@@ -116,7 +124,10 @@ final class ActionModel: ObservableObject {
     var outputCount: Int { outputs.count }
 
     func complete() {
-        guard !outputs.isEmpty else { cancel(); return }
+        guard !outputs.isEmpty else {
+            cancel()
+            return
+        }
         if let staging { try? FileManager.default.removeItem(at: staging) }
         let item = NSExtensionItem()
         // Finder interprets omitted inputs as deletions.
@@ -142,10 +153,12 @@ struct Panel: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 if let image = model.preview {
-                    Image(decorative: image, scale: 1).resizable().scaledToFill().frame(width: 58, height: 58).clipShape(RoundedRectangle(cornerRadius: 9))
+                    Image(decorative: image, scale: 1).resizable().scaledToFill().frame(width: 58, height: 58)
+                        .clipShape(RoundedRectangle(cornerRadius: 9))
                 }
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(model.name.isEmpty ? "transform" : model.name).font(.title3.bold()).lineLimit(1).truncationMode(.middle)
+                    Text(model.name.isEmpty ? "MacToolbox Transform" : model.name).font(.title3.bold()).lineLimit(1)
+                        .truncationMode(.middle)
                     Text(model.size).font(.callout).foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -162,13 +175,15 @@ struct Panel: View {
                         Text(model.problems[i]).frame(maxWidth: .infinity, alignment: .leading)
                     }
                 }
-                Button(model.outputCount == 0 ? "Close" : "Save Copies", action: model.complete).keyboardShortcut(.defaultAction)
+                Button(model.outputCount == 0 ? "Close" : "Save Copies", action: model.complete).keyboardShortcut(
+                    .defaultAction)
             } else {
                 if !model.problems.isEmpty { Text("\(model.problems.count) skipped").foregroundStyle(.orange) }
                 if custom { settings } else { shortcuts }
             }
             Spacer(minLength: 0)
-            Label("Original files stay unchanged.", systemImage: "checkmark.shield").font(.callout).foregroundStyle(.secondary)
+            Label("Original files stay unchanged.", systemImage: "checkmark.shield").font(.callout).foregroundStyle(
+                .secondary)
         }.padding(20).frame(width: 456, height: 460)
     }
 
@@ -177,8 +192,12 @@ struct Panel: View {
             Text("Convert to").font(.headline)
             HStack {
                 ForEach(Format.available, id: \.self) { f in
-                    Button { model.run(Options(format: f)) } label: { Text(f.rawValue.uppercased()).frame(maxWidth: .infinity) }
-                        .disabled(model.formats == [f])
+                    Button {
+                        model.run(Options(format: f))
+                    } label: {
+                        Text(f.rawValue.uppercased()).frame(maxWidth: .infinity)
+                    }
+                    .disabled(model.formats == [f])
                 }
             }
             Text("Compress").font(.headline)
@@ -187,20 +206,34 @@ struct Panel: View {
                     preset("Light", 90)
                     preset("Medium", 75)
                     preset("Strong", 50)
-                } else { preset("Optimize Losslessly", 100) }
+                } else {
+                    preset("Optimize Losslessly", 100)
+                }
             }
             Text("Resize").font(.headline)
             HStack {
-                ForEach([20,25,50,75], id: \.self) { value in
-                    Button { model.run(Options(percent: value)) } label: { Text("\(value)%").frame(maxWidth: .infinity) }
+                ForEach([20, 25, 50, 75], id: \.self) { value in
+                    Button {
+                        model.run(Options(percent: value))
+                    } label: {
+                        Text("\(value)%").frame(maxWidth: .infinity)
+                    }
                 }
             }
-            Button { custom = true } label: { Label("Customize…", systemImage: "slider.horizontal.3") }.buttonStyle(.link)
+            Button {
+                custom = true
+            } label: {
+                Label("Customize…", systemImage: "slider.horizontal.3")
+            }.buttonStyle(.link).foregroundStyle(.primary)
         }.controlSize(.large)
     }
 
     private func preset(_ title: String, _ quality: Int) -> some View {
-        Button { model.run(Options(quality: quality)) } label: { Text(title).frame(maxWidth: .infinity) }
+        Button {
+            model.run(Options(quality: quality))
+        } label: {
+            Text(title).frame(maxWidth: .infinity)
+        }
     }
 
     private var settings: some View {
@@ -210,14 +243,18 @@ struct Panel: View {
                 ForEach(Format.available, id: \.self) { f in Text(f.rawValue.uppercased()).tag(Optional(f)) }
             }
             control("Scale", $percent)
-            Text("\(max(1,(model.width * percent + 50)/100)) × \(max(1,(model.height * percent + 50)/100)) pixels").font(.callout).foregroundStyle(.secondary)
+            Text("\(max(1,(model.width * percent + 50)/100)) × \(max(1,(model.height * percent + 50)/100)) pixels")
+                .font(.callout).foregroundStyle(.secondary)
             if acceptQuality { control("Quality", $quality) }
-            Text("PNG and TIFF use lossless compression. JPG replaces transparency with white.").font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Text("PNG and TIFF use lossless compression. JPG replaces transparency with white.").font(.callout)
+                .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Back") { custom = false }
                 Spacer()
-                Button(model.inputCount > 1 ? "Create Copies" : "Create Copy") { model.run(Options(format: format, percent: percent, quality: quality)) }
-                    .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
+                Button(model.inputCount > 1 ? "Create Copies" : "Create Copy") {
+                    model.run(Options(format: format, percent: percent, quality: quality))
+                }
+                .keyboardShortcut(.defaultAction).buttonStyle(.borderedProminent)
             }
         }
     }
@@ -225,7 +262,10 @@ struct Panel: View {
     private func control(_ title: String, _ value: Binding<Int>) -> some View {
         HStack {
             Text(title).frame(width: 80, alignment: .leading)
-            Slider(value: Binding(get: { Double(value.wrappedValue) }, set: { value.wrappedValue = Int($0) }), in: 1...100, step: 1).accessibilityLabel(title)
+            Slider(
+                value: Binding(get: { Double(value.wrappedValue) }, set: { value.wrappedValue = Int($0) }), in: 1...100,
+                step: 1
+            ).accessibilityLabel(title)
             Stepper("\(value.wrappedValue)%", value: value, in: 1...100).monospacedDigit()
         }
     }

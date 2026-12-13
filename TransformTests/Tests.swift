@@ -1,6 +1,6 @@
-import XCTest
 import ImageIO
 import TransformCore
+import XCTest
 
 final class Tests: XCTestCase {
     private var dir: URL!
@@ -10,19 +10,27 @@ final class Tests: XCTestCase {
     }
     override func tearDownWithError() throws { try FileManager.default.removeItem(at: dir) }
 
-    func sample(_ kind: Format, orientation: Int = 1, width: Int = 400, height: Int = 300, pages: Int = 1) throws -> URL {
+    func sample(_ kind: Format, orientation: Int = 1, width: Int = 400, height: Int = 300, pages: Int = 1) throws -> URL
+    {
         let file = dir.appendingPathComponent("photo." + kind.rawValue)
-        let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-            space: CGColorSpace(name: CGColorSpace.displayP3)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        let context = try XCTUnwrap(
+            CGContext(
+                data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                space: CGColorSpace(name: CGColorSpace.displayP3)!,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
         for x in stride(from: 0, to: width, by: 3) {
-            context.setFillColor(red: CGFloat(x % 10)/10, green: 0.5, blue: 0.8, alpha: kind == .png ? 0.5 : 1)
+            context.setFillColor(red: CGFloat(x % 10) / 10, green: 0.5, blue: 0.8, alpha: kind == .png ? 0.5 : 1)
             context.fill(CGRect(x: x, y: 0, width: 3, height: height))
         }
         let writer = try XCTUnwrap(CGImageDestinationCreateWithURL(file as CFURL, kind.uti as CFString, pages, nil))
-        let settings: [CFString:Any] = [kCGImagePropertyOrientation: orientation, kCGImageDestinationLossyCompressionQuality: 1.0,
-           kCGImagePropertyGPSDictionary: [kCGImagePropertyGPSLatitude: 25, kCGImagePropertyGPSLatitudeRef: "N"],
-           kCGImagePropertyTIFFDictionary: [kCGImagePropertyTIFFArtist: "Private"]]
-        for _ in 0..<pages { CGImageDestinationAddImage(writer, try XCTUnwrap(context.makeImage()), settings as CFDictionary) }
+        let settings: [CFString: Any] = [
+            kCGImagePropertyOrientation: orientation, kCGImageDestinationLossyCompressionQuality: 1.0,
+            kCGImagePropertyGPSDictionary: [kCGImagePropertyGPSLatitude: 25, kCGImagePropertyGPSLatitudeRef: "N"],
+            kCGImagePropertyTIFFDictionary: [kCGImagePropertyTIFFArtist: "Private"],
+        ]
+        for _ in 0..<pages {
+            CGImageDestinationAddImage(writer, try XCTUnwrap(context.makeImage()), settings as CFDictionary)
+        }
         XCTAssertTrue(CGImageDestinationFinalize(writer))
         return file
     }
@@ -54,9 +62,9 @@ final class Tests: XCTestCase {
         XCTAssertEqual(photo.width, 300)
         let file = try photo.export(Options(format: .png), to: dir)
         let source = try XCTUnwrap(CGImageSourceCreateWithURL(file as CFURL, nil))
-        let props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString:Any])
+        let props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
         XCTAssertNil(props[kCGImagePropertyGPSDictionary])
-        XCTAssertNil((props[kCGImagePropertyTIFFDictionary] as? [CFString:Any])?[kCGImagePropertyTIFFArtist])
+        XCTAssertNil((props[kCGImagePropertyTIFFDictionary] as? [CFString: Any])?[kCGImagePropertyTIFFArtist])
         XCTAssertEqual(props[kCGImagePropertyPixelWidth] as? Int, 300)
         XCTAssertEqual(props[kCGImagePropertyPixelHeight] as? Int, 400)
         XCTAssertEqual(props[kCGImagePropertyProfileName] as? String, "Display P3")
@@ -65,7 +73,7 @@ final class Tests: XCTestCase {
     func testAlpha() throws {
         let file = try Photo(sample(.png)).export(Options(percent: 50), to: dir)
         let source = try XCTUnwrap(CGImageSourceCreateWithURL(file as CFURL, nil))
-        let props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString:Any])
+        let props = try XCTUnwrap(CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any])
         XCTAssertEqual(props[kCGImagePropertyHasAlpha] as? Bool, true)
     }
 
@@ -75,7 +83,9 @@ final class Tests: XCTestCase {
         XCTAssertLessThan(out.bytes, image.bytes)
         XCTAssertEqual(out.width, image.width)
         XCTAssertEqual(out.height, image.height)
-        XCTAssertThrowsError(try out.export(Options(quality: 100), to: dir)) { XCTAssertEqual($0 as? Failure, .unchanged) }
+        XCTAssertThrowsError(try out.export(Options(quality: 100), to: dir)) {
+            XCTAssertEqual($0 as? Failure, .unchanged)
+        }
     }
 
     func testInvalidInputs() throws {

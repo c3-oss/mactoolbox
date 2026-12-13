@@ -1,6 +1,6 @@
 # Working on MacToolbox
 
-Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, file suffixes, and documentation in US English. The action name is lowercase `transform`.
+Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, file suffixes, and documentation in US English. The action name is `MacToolbox Transform`.
 
 - `MacToolbox/` contains the SwiftUI setup window.
 - `TransformAction/` owns Finder activation, temporary files, and the Quick Action panel.

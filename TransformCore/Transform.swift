@@ -1,6 +1,6 @@
+import CoreImage
 import Foundation
 import ImageIO
-import CoreImage
 import UniformTypeIdentifiers
 
 public enum Format: String, CaseIterable, Sendable {
@@ -15,7 +15,9 @@ public enum Format: String, CaseIterable, Sendable {
         }
     }
     public var lossy: Bool { self != .png && self != .tiff }
-    public static let available = allCases.filter { (CGImageDestinationCopyTypeIdentifiers() as! [String]).contains($0.uti) }
+    public static let available = allCases.filter {
+        (CGImageDestinationCopyTypeIdentifiers() as! [String]).contains($0.uti)
+    }
 }
 
 public struct Options: Sendable {
@@ -50,14 +52,16 @@ public struct Photo {
 
     public init(_ url: URL) throws {
         guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
-              let type = CGImageSourceGetType(src) as String?, CGImageSourceGetCount(src) > 0
+            let type = CGImageSourceGetType(src) as String?, CGImageSourceGetCount(src) > 0
         else { throw Failure.invalid }
         guard let kind = Format.available.first(where: { $0.uti == type || (type == "public.heif" && $0 == .heic) }),
-              CGImageSourceGetCount(src) == 1 || kind == .heic else { throw Failure.unsupported }
+            CGImageSourceGetCount(src) == 1 || kind == .heic
+        else { throw Failure.unsupported }
         let i = CGImageSourceGetPrimaryImageIndex(src)
         guard let props = CGImageSourceCopyPropertiesAtIndex(src, i, nil) as? [CFString: Any],
-              let w = props[kCGImagePropertyPixelWidth] as? Int,
-              let h = props[kCGImagePropertyPixelHeight] as? Int, w > 0, h > 0 else { throw Failure.invalid }
+            let w = props[kCGImagePropertyPixelWidth] as? Int,
+            let h = props[kCGImagePropertyPixelHeight] as? Int, w > 0, h > 0
+        else { throw Failure.invalid }
         let o = props[kCGImagePropertyOrientation] as? Int32 ?? 1
         orientation = o
         width = o >= 5 ? h : w
@@ -75,37 +79,47 @@ public struct Photo {
     }
 
     public func preview() -> CGImage? {
-        CGImageSourceCreateThumbnailAtIndex(source, index, [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceThumbnailMaxPixelSize: 160,
-            kCGImageSourceCreateThumbnailWithTransform: true
-        ] as CFDictionary)
+        CGImageSourceCreateThumbnailAtIndex(
+            source, index,
+            [
+                kCGImageSourceCreateThumbnailFromImageAlways: true,
+                kCGImageSourceThumbnailMaxPixelSize: 160,
+                kCGImageSourceCreateThumbnailWithTransform: true,
+            ] as CFDictionary)
     }
 
     private static let context = CIContext(options: [.cacheIntermediates: false])
 
     private func render(_ target: Format, _ percent: Int) throws -> CGImage {
         guard let cg = CGImageSourceCreateImageAtIndex(source, index, nil),
-              CGImageSourceGetStatusAtIndex(source, index) == .statusComplete else { throw Failure.invalid }
+            CGImageSourceGetStatusAtIndex(source, index) == .statusComplete
+        else { throw Failure.invalid }
         let flatten = target == .jpg && ![.none, .noneSkipFirst, .noneSkipLast].contains(cg.alphaInfo)
         if orientation == 1 && percent == 100 && !flatten { return cg }
-        let (w,h) = dimensions(percent)
+        let (w, h) = dimensions(percent)
         var ci = CIImage(cgImage: cg).oriented(forExifOrientation: orientation)
         if percent != 100 {
             let sy = Double(h) / Double(height)
-            ci = ci.clampedToExtent().applyingFilter("CILanczosScaleTransform", parameters: [
-                kCIInputScaleKey: sy, kCIInputAspectRatioKey: Double(w) / Double(width) / sy
-            ])
+            ci = ci.clampedToExtent().applyingFilter(
+                "CILanczosScaleTransform",
+                parameters: [
+                    kCIInputScaleKey: sy, kCIInputAspectRatioKey: Double(w) / Double(width) / sy,
+                ])
         }
         if flatten { ci = ci.composited(over: CIImage(color: .white)) }
         let space = cg.colorSpace?.model == .rgb ? cg.colorSpace! : CGColorSpace(name: CGColorSpace.sRGB)!
-        guard let output = Self.context.createCGImage(ci, from: CGRect(x: 0, y: 0, width: w, height: h),
-            format: cg.bitsPerComponent > 8 ? .RGBA16 : .RGBA8, colorSpace: space) else { throw Failure.encode }
+        guard
+            let output = Self.context.createCGImage(
+                ci, from: CGRect(x: 0, y: 0, width: w, height: h),
+                format: cg.bitsPerComponent > 8 ? .RGBA16 : .RGBA8, colorSpace: space)
+        else { throw Failure.encode }
         return output
     }
 
     public func export(_ options: Options, to folder: URL) throws -> URL {
-        guard (1...100).contains(options.percent), (1...100).contains(options.quality ?? 90) else { throw Failure.range }
+        guard (1...100).contains(options.percent), (1...100).contains(options.quality ?? 90) else {
+            throw Failure.range
+        }
         let target = options.format ?? format
         let compress = options.quality != nil && options.percent == 100 && target == format
         let image = try render(target, options.percent)
@@ -119,15 +133,21 @@ public struct Photo {
         }
         // Encode fresh pixels without copying EXIF, GPS, IPTC or XMP from the source.
         let data = NSMutableData()
-        guard let destination = CGImageDestinationCreateWithData(data, target.uti as CFString, 1, nil) else { throw Failure.encode }
+        guard let destination = CGImageDestinationCreateWithData(data, target.uti as CFString, 1, nil) else {
+            throw Failure.encode
+        }
         CGImageDestinationAddImage(destination, image, settings as CFDictionary)
         guard CGImageDestinationFinalize(destination) else { throw Failure.encode }
         if compress && data.length >= bytes { throw Failure.unchanged }
 
         var stem = url.deletingPathExtension().lastPathComponent
-        if options.percent != 100 { stem += "-\(options.percent)%" }
-        else if compress { stem += "-compressed" }
-        else if target == format { stem += "-copy" }
+        if options.percent != 100 {
+            stem += "-\(options.percent)%"
+        } else if compress {
+            stem += "-compressed"
+        } else if target == format {
+            stem += "-copy"
+        }
         var n = 1
         while true {
             let name = stem + (n == 1 ? "" : " \(n)") + "." + target.rawValue
