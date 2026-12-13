@@ -19,3 +19,5 @@ test -x "$app/Contents/Frameworks/Sparkle.framework/Sparkle"
 [[ $(plutil -extract SURequireSignedFeed raw "$app/Contents/Info.plist") == true ]]
 [[ $(plutil -extract SUVerifyUpdateBeforeExtraction raw "$app/Contents/Info.plist") == true ]]
 [[ $(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Contents/Info.plist") == com.apple.services ]]
+test -s "$app/Contents/Resources/Assets.car"
+[[ $(plutil -extract NSExtension.NSExtensionAttributes.NSExtensionServiceFinderPreviewIconName raw "$ext/Contents/Info.plist") == GuavaFinder ]]

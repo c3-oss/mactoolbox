@@ -1,4 +1,4 @@
-// Run with xcrun swift scripts/icon.swift <output.iconset> [concept number, default 8 for Guava], then use iconutil.
+// Run with xcrun swift scripts/icon.swift <output.iconset> [concept number, 8 for Guava, 0 for Finder], then use iconutil.
 import AppKit
 
 func color(_ hex: Int) -> NSColor {
@@ -28,7 +28,6 @@ let styles = [
     ("Mint", 0xb7deca, 0x315b49),
 ]
 func draw(_ i: Int) {
-    let (_, bg, fg) = styles[max(i, 0)]
     func rect(_ x: Int, _ y: Int, _ w: Int, _ h: Int, _ r: Int, _ c: Int) {
         box(CGFloat(x), CGFloat(y), CGFloat(w), CGFloat(h), CGFloat(r), [c, c])
     }
@@ -44,15 +43,18 @@ func draw(_ i: Int) {
         color(c).setStroke()
         p.stroke()
     }
-    if i < 0 {
-        for (w, c) in [(114, 0xffffff), (72, 0x303030)] {
-            line([(500, 800), (180, 800), (180, 204), (844, 204), (844, 491)], CGFloat(w), c)
-            line([(180, 302), (387, 505), (647, 212)], CGFloat(w), c)
-            line([(631, 872), (878, 872), (878, 625)], CGFloat(w), c)
-            line([(878, 872), (585, 579)], CGFloat(w), c)
+    if i == -1 {
+        // Finder uses the extension bundle icon on both light and dark menus.
+        for (pad, ink) in [(24, 0xffffff), (0, 0x242424)] {
+            for end in [(311, 890), (608, 784), (824, 554)] {
+                line([(221, 296), end], CGFloat(100 + 2 * pad), ink)
+            }
+            rect(106 - pad, 176 - pad, 812 + pad * 2, 234 + pad * 2, 117 + pad, ink)
         }
+        rect(173, 243, 100, 100, 50, 0xffffff)
         return
     }
+    let (_, bg, fg) = styles[i]
     box(100, 100, 824, 824, 186, [bg, bg], 16)
     switch i {
     case 0, 6:
@@ -135,6 +137,8 @@ for i in styles.indices {
 }
 try canvas.representation(using: .png, properties: [:])!.write(
     to: URL(fileURLWithPath: "docs/screenshots/concepts.png"))
+let concept = Int(CommandLine.arguments.last!) ?? 8
+precondition((0...styles.count).contains(concept))
 for n in [16, 32, 128, 256, 512] {
     for factor in [1, 2] {
         let width = n * factor
@@ -144,7 +148,7 @@ for n in [16, 32, 128, 256, 512] {
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
         let scale = CGFloat(width) / 1024
         NSGraphicsContext.current!.cgContext.scaleBy(x: scale, y: scale)
-        draw((Int(CommandLine.arguments.last!) ?? 8) - 1)
+        draw(concept - 1)
         let name = "icon_\(n)x\(n)" + (factor == 2 ? "@2x" : "") + ".png"
         try bitmap.representation(using: .png, properties: [:])!.write(
             to: URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(name))

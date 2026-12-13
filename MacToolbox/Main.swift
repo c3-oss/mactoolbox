@@ -5,7 +5,7 @@ import SwiftUI
 struct MacToolbox: App {
     @NSApplicationDelegateAdaptor(Host.self) var host
     var body: some Scene {
-        MenuBarExtra("MacToolbox", systemImage: "case") {
+        MenuBarExtra("MacToolbox", image: "GuavaTemplate") {
             Button("Open MacToolbox…") { host.open() }.keyboardShortcut("o")
             Divider()
             Button("Check for Updates…") { host.updates.check() }
@@ -98,12 +98,12 @@ final class Host: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDel
 struct Tool: Identifiable {
     let id: String
     let title: String
-    let symbol: String
+    let icon: String
     let summary: String
     let instructions: [String]
     static let all = [
         Tool(
-            id: "transform", title: "Transform", symbol: "photo.on.rectangle.angled",
+            id: "transform", title: "Transform", icon: "Guava",
             summary: "Convert, compress, or resize images in Finder.",
             instructions: [
                 "Select one or more images in Finder.", "Right-click and choose Quick Actions → MacToolbox Transform.",
@@ -121,7 +121,7 @@ struct Catalog: View {
                     Button {
                         selected = tool.id
                     } label: {
-                        Label(tool.title, systemImage: tool.symbol)
+                        Label(tool.title, image: tool.icon)
                             .frame(maxWidth: .infinity, alignment: .leading).padding(10)
                             .background(
                                 selected == tool.id ? Color.secondary.opacity(0.2) : .clear,
@@ -146,6 +146,6 @@ struct Catalog: View {
                     Button("Open System Settings…") { SMAppService.openSystemSettingsLoginItems() }
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
             }
-        }.frame(width: 600, height: 380).tint(Color(red: 0.35, green: 0.49, blue: 0.31))
+        }.frame(width: 600, height: 380)
     }
 }
