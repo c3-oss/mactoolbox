@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<channel>
+<title>MacToolbox</title>
+<sparkle:bundleIdentifier>dev.mactoolbox.images</sparkle:bundleIdentifier>
+<item>
+<title>MacToolbox 0.2.0 (development)</title>
+<pubDate>Sun, 13 Dec 2026 19:35:29 +0000</pubDate>
+<sparkle:version>3</sparkle:version>
+<sparkle:shortVersionString>0.2.0</sparkle:shortVersionString>
+<sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+<enclosure url="https://api.github.com/repos/c3-oss/mactoolbox/releases/assets/876080455" length="1582823" type="application/octet-stream" sparkle:edSignature="h7FmM47WiNYklgHKP4K2AOlTT05ugD0IRlAOcGD+lSMpFVvSY1Rn4txknS9UQdrWG0cuT/VeHfKx0NnH6KCNAg=="></enclosure>
+</item>
+</channel>
+</rss><!-- sparkle-signatures:
+edSignature: Zbc7skb6W2O1/sAKiUJB1M/K7YAE6Q58u4pI3l6rGwUKLdGiy4J5rvRL38cA+BEZzVkc6H2wH6zLVD12EuIZBg==
+length: 1048
+-->
