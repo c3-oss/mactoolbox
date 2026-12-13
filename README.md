@@ -136,7 +136,7 @@ builds a universal DMG, checks the mounted app and extension, and publishes a pr
 prerelease with SHA-256 checksums. For a local package, run `scripts/package.sh`
 after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
 
-[Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Sage.
+[Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Guava (08).
 
 
 ## License

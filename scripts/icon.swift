@@ -1,4 +1,4 @@
-// Run with xcrun swift scripts/icon.swift <output.iconset>, then use iconutil.
+// Run with xcrun swift scripts/icon.swift <output.iconset> [concept number, default 8 for Guava], then use iconutil.
 import AppKit
 
 func color(_ hex: Int) -> NSColor {
@@ -144,7 +144,7 @@ for n in [16, 32, 128, 256, 512] {
         NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
         let scale = CGFloat(width) / 1024
         NSGraphicsContext.current!.cgContext.scaleBy(x: scale, y: scale)
-        draw((Int(CommandLine.arguments.last!) ?? 1) - 1)
+        draw((Int(CommandLine.arguments.last!) ?? 8) - 1)
         let name = "icon_\(n)x\(n)" + (factor == 2 ? "@2x" : "") + ".png"
         try bitmap.representation(using: .png, properties: [:])!.write(
             to: URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent(name))
