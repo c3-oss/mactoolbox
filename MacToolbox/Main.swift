@@ -26,15 +26,17 @@ final class Host: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDel
     @Published var login = SMAppService.mainApp.status == .enabled
     private var catalog: NSWindow?
     private var sessions: [NSWindow: ActionModel] = [:]
+    private var incoming: [URL] = []
+    private var handoff: Task<Void, Never>?
     let updates = Updates()
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if sessions.isEmpty && !UserDefaults.standard.bool(forKey: "catalogSeen") { open() }
+        if incoming.isEmpty && sessions.isEmpty && !UserDefaults.standard.bool(forKey: "catalogSeen") { open() }
         updates.start()
     }
     func applicationDidBecomeActive(_ notification: Notification) { login = SMAppService.mainApp.status == .enabled }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
-        if sessions.isEmpty { open() }
+        if incoming.isEmpty && sessions.isEmpty { open() }
         return true
     }
     func setLogin(_ value: Bool) {
@@ -68,18 +70,29 @@ final class Host: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDel
     func application(_ application: NSApplication, open urls: [URL]) {
         let files = urls.filter(\.isFileURL)
         guard !files.isEmpty else { return }
-        let model = ActionModel(files)
+        // Launch Services may deliver a mixed selection in separate events by type.
+        incoming.append(contentsOf: files)
+        updates.busy = true
+        handoff?.cancel()
+        handoff = Task {
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled else { return }
+            presentSelection()
+        }
+    }
+    private func presentSelection() {
+        let model = ActionModel(incoming)
+        incoming.removeAll()
         let w = makeWindow("MacToolbox Transform", Panel(model: model))
         model.window = w
         w.delegate = self
         sessions[w] = model
-        updates.busy = true
         NSApp.activate()
         w.makeKeyAndOrderFront(nil)
     }
     func windowWillClose(_ notification: Notification) {
         if let w = notification.object as? NSWindow { sessions.removeValue(forKey: w)?.stop() }
-        updates.busy = !sessions.isEmpty
+        updates.busy = !incoming.isEmpty || !sessions.isEmpty
     }
 }
 struct Tool: Identifiable {

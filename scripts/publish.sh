@@ -38,6 +38,7 @@ cat > "$feed" <<XML
 XML
 sign "$feed"
 sign --verify "$feed"
+xcrun swift scripts/check-update.swift build/Build/Products/Release/MacToolbox.app/Contents/Info.plist "$feed" "$dmg"
 gh release upload "$GITHUB_REF_NAME" "$feed"
 repo="repos/$GITHUB_REPOSITORY"
 if ! gh api "$repo/git/ref/heads/updates" --silent 2>/dev/null; then
