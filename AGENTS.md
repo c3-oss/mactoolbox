@@ -9,3 +9,7 @@ Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, f
 
 Run `./build.sh test` and check [the Finder scenarios](docs/testing.md) for integration changes.
 Shared project skills live under `.agents/skills/` and are linked from `.claude/skills/` and `.codex/skills/`.
+
+## Commits
+
+Use Conventional Commits in US English. Start each subject with a type and an optional scope, such as `feat(finder): use Guava for Quick Actions`. Group changes by logical purpose and commit each group separately.
