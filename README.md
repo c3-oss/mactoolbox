@@ -1,17 +1,17 @@
 [![CI](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml)
 [![Release](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-v0.1.0-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.1.0)
+[![Version](https://img.shields.io/badge/version-v0.2.0-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.2.0)
 [![macOS][mac-shield]][mac-url]
 [![Swift][swift-shield]][swift-url]
 [![Finder][finder-shield]][finder-url]
 
 # `MacToolbox`
 
-> a native image toolbox for Finder
+> a native menu bar toolbox for macOS
 
 > **toolbox** /ˈtuːl.bɑːks/ &nbsp;*noun*
 > A place to keep the tools you reach for most often.
-> MacToolbox puts them one right-click away from your images.
+> Open the toolbox from your menu bar or reach Transform in Finder.
 
 <img src="docs/screenshots/transform.png" alt="The MacToolbox Transform Quick Action with conversion, compression, and resize presets" width="456">
 
@@ -21,7 +21,7 @@ that comes up every time you need to share a photo:
 > **Can I turn these HEIC photos into smaller JPEGs and keep the originals?**
 
 Select the photos, open **MacToolbox Transform**, and choose **Customize**. Set the format
-to JPG, the scale to 20%, and the quality to 80. Finder saves a new copy beside
+to JPG, the scale to 20%, and the quality to 80. MacToolbox saves a new copy beside
 each original. Everything runs locally.
 
 [mac-shield]: https://img.shields.io/badge/macOS-14%2B-black?logo=apple&style=flat-square
@@ -57,6 +57,14 @@ enable it under Finder extensions. You can close the MacToolbox window afterward
 
 <img src="docs/screenshots/quick-action.png" alt="MacToolbox Transform in Quick Actions" width="192">
 
+## Menu bar
+
+The first launch opens the tool catalog. Close the window to keep MacToolbox in the menu bar without a Dock icon. Use **Open MacToolbox…** to return. **Launch at Login** is off by default.
+
+<img src="docs/screenshots/catalog.png" alt="MacToolbox tool catalog" width="540">
+
+For private prereleases, choose **Update Access…** and enter a fine-grained GitHub token limited to **Contents: Read-only** on this repository. MacToolbox saves it in Keychain. **Save and Check** enables daily checks while the app runs. **Check for Updates…** checks immediately. Approve an update to let Sparkle install and relaunch the app after you close any Transform panels. Choose **Disconnect** to stop checking and remove access. Version 0.1 requires a one-time manual upgrade.
+
 ## First transformation
 
 ```text
@@ -66,6 +74,7 @@ photo.heic       4000 × 3000
 photo-20%.heic    800 × 600
 ```
 
+On the first export to a folder, allow access if prompted. MacToolbox remembers the folder on this Mac.
 Scale applies to both dimensions. Quality controls encoding and does not specify
 a percentage reduction in file size.
 
@@ -82,7 +91,7 @@ a percentage reduction in file size.
 | Cancel | Discard the pending batch |
 
 If a file fails, review the errors and choose whether to save the successful copies.
-Finder numbers duplicate names automatically.
+MacToolbox numbers duplicate names automatically.
 
 
 ## Build from source
@@ -95,13 +104,13 @@ scripts/install.sh
 ```
 
 Install Xcode in Applications. The install script builds Release and updates
-`~/Applications/MacToolbox.app`. Close any open transform panels first.
+`/Applications/MacToolbox.app`. Close any open transform panels first.
 Run `scripts/registrations.sh` after building directly in Xcode with this checkout’s
 build folder to unregister temporary Debug and Release copies. The build wrapper
 handles this automatically.
 
 The shared scheme builds a SwiftUI host app and an AppKit Action Extension.
-TransformCore uses Image I/O and Core Image. No third-party packages are required.
+TransformCore uses Image I/O and Core Image. Xcode resolves Sparkle for app updates.
 
 
 ## Documentation map
@@ -122,10 +131,12 @@ development, image processing, and Finder integration.
 
 ## Releases
 
-Push a tag such as `v0.1.0` after CI passes on main. The release workflow runs CI again,
+Push a tag such as `v0.2.0` after CI passes on main. The release workflow runs CI again,
 builds a universal DMG, checks the mounted app and extension, and publishes a private
 prerelease with SHA-256 checksums. For a local package, run `scripts/package.sh`
-after building Release. Outputs go to `build/dist/`.
+after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
+
+[Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Sage.
 
 
 ## License

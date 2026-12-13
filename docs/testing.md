@@ -17,3 +17,10 @@ Run `./build.sh test` on macOS with Xcode installed. The tests generate temporar
 Use Xcode 27, ShellCheck, and actionlint. Run `scripts/lint.sh`, then `./build.sh test` and `./build.sh -configuration Release build`.
 Run `scripts/package.sh` to verify both architectures, signatures, icon resources, the mounted disk image, and its checksum.
 After installing, repeat both builds. Check General → Login Items → Extensions → By App for a single MacToolbox entry. Verify the Quick Actions label and icon in both appearances.
+
+## Menu bar and updates
+
+1. Install with `scripts/install.sh`. Verify the first launch shows the catalog. Close it and reopen it from the menu bar. Check that no Dock icon appears and Launch at Login starts off.
+2. Start Transform from Finder while the app is closed. Leave the panel idle for ten seconds. Finder should have no lingering estimate. Verify progress during a large batch.
+3. Approve a scratch folder when prompted. Export twice and check for distinct names without a second prompt.
+4. On a disposable Mac with an older update-enabled build, set Update Access and check for a newer release. Accept it with Transform open. Close the panel and verify the app relaunches in Applications with the newer build. Disconnect and verify a manual check requests access again.

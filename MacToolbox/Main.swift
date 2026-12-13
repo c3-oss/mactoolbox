@@ -1,45 +1,138 @@
+import ServiceManagement
 import SwiftUI
 
 @main
 struct MacToolbox: App {
+    @NSApplicationDelegateAdaptor(Host.self) var host
     var body: some Scene {
-        Window("MacToolbox", id: "help") {
-            VStack(alignment: .leading, spacing: 22) {
-                HStack(spacing: 14) {
-                    Image(nsImage: NSApplication.shared.applicationIconImage).resizable().frame(width: 76, height: 76)
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text("MacToolbox Transform").font(.system(size: 29, weight: .bold, design: .rounded))
-                        Text("Convert, compress, and resize in Finder.").foregroundStyle(.secondary)
-                    }
-                }
-                GroupBox {
-                    VStack(alignment: .leading, spacing: 18) {
-                        step(1, "Select your images", "In Finder, right-click one or more images.")
-                        step(
-                            2, "Choose Quick Actions › MacToolbox Transform",
-                            "If the action is hidden, choose More › Customize and enable MacToolbox Transform under Finder extensions."
-                        )
-                        step(
-                            3, "Pick a preset or customize",
-                            "Each preset saves a copy in the same folder. Choose Customize to combine format, scale, and quality."
-                        )
-                    }.padding(14)
-                }
-                Label(
-                    "Processing stays on your Mac. Copies omit location and camera details.", systemImage: "lock.shield"
-                )
-                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }.padding(26).frame(width: 480)
-        }.windowResizability(.contentSize)
-    }
-
-    private func step(_ n: Int, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 12) {
-            Image(systemName: "\(n).circle.fill").font(.title2).foregroundStyle(Color.accentColor)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.headline)
-                Text(detail).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }.frame(maxWidth: .infinity, alignment: .leading)
+        MenuBarExtra("MacToolbox", systemImage: "case") {
+            Button("Open MacToolbox…") { host.open() }.keyboardShortcut("o")
+            Divider()
+            Button("Check for Updates…") { host.updates.check() }
+            Button("Update Access…") { host.updates.configure() }
+            Toggle("Launch at Login", isOn: Binding(get: { host.login }, set: host.setLogin))
+            Divider()
+            Button("About MacToolbox") {
+                NSApp.activate()
+                NSApp.orderFrontStandardAboutPanel(nil)
+            }
+            Button("Quit MacToolbox") { NSApp.terminate(nil) }.keyboardShortcut("q")
         }
+    }
+}
+
+@MainActor
+final class Host: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDelegate {
+    @Published var login = SMAppService.mainApp.status == .enabled
+    private var catalog: NSWindow?
+    private var sessions: [NSWindow: ActionModel] = [:]
+    let updates = Updates()
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        if sessions.isEmpty && !UserDefaults.standard.bool(forKey: "catalogSeen") { open() }
+        updates.start()
+    }
+    func applicationDidBecomeActive(_ notification: Notification) { login = SMAppService.mainApp.status == .enabled }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
+        if sessions.isEmpty { open() }
+        return true
+    }
+    func setLogin(_ value: Bool) {
+        let service = SMAppService.mainApp
+        do {
+            if value {
+                if service.status != .requiresApproval { try service.register() }
+                if service.status == .requiresApproval { SMAppService.openSystemSettingsLoginItems() }
+            } else {
+                try service.unregister()
+            }
+        } catch { NSAlert(error: error).runModal() }
+        login = service.status == .enabled
+    }
+    private func makeWindow<V: View>(_ title: String, _ view: V) -> NSWindow {
+        let controller = NSHostingController(rootView: view)
+        let w = NSWindow(contentViewController: controller)
+        w.isReleasedWhenClosed = false
+        w.title = title
+        w.styleMask = [.titled, .closable, .miniaturizable]
+        w.setContentSize(controller.view.fittingSize)
+        w.center()
+        return w
+    }
+    func open() {
+        if catalog == nil { catalog = makeWindow("MacToolbox", Catalog()) }
+        UserDefaults.standard.set(true, forKey: "catalogSeen")
+        NSApp.activate()
+        catalog?.makeKeyAndOrderFront(nil)
+    }
+    func application(_ application: NSApplication, open urls: [URL]) {
+        let files = urls.filter(\.isFileURL)
+        guard !files.isEmpty else { return }
+        let model = ActionModel(files)
+        let w = makeWindow("MacToolbox Transform", Panel(model: model))
+        model.window = w
+        w.delegate = self
+        sessions[w] = model
+        updates.busy = true
+        NSApp.activate()
+        w.makeKeyAndOrderFront(nil)
+    }
+    func windowWillClose(_ notification: Notification) {
+        if let w = notification.object as? NSWindow { sessions.removeValue(forKey: w)?.stop() }
+        updates.busy = !sessions.isEmpty
+    }
+}
+struct Tool: Identifiable {
+    let id: String
+    let title: String
+    let symbol: String
+    let summary: String
+    let instructions: [String]
+    static let all = [
+        Tool(
+            id: "transform", title: "Transform", symbol: "photo.on.rectangle.angled",
+            summary: "Convert, compress, or resize images in Finder.",
+            instructions: [
+                "Select one or more images in Finder.", "Right-click and choose Quick Actions → MacToolbox Transform.",
+                "Choose a preset or select Customize to combine format, scale, and quality.",
+            ])
+    ]
+}
+struct Catalog: View {
+    @State private var selected: String? = Tool.all.first?.id
+    var body: some View {
+        HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Tools").font(.headline).foregroundStyle(.secondary).padding(.horizontal, 10)
+                ForEach(Tool.all) { tool in
+                    Button {
+                        selected = tool.id
+                    } label: {
+                        Label(tool.title, systemImage: tool.symbol)
+                            .frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                            .background(
+                                selected == tool.id ? Color.secondary.opacity(0.2) : .clear,
+                                in: RoundedRectangle(cornerRadius: 8))
+                    }.buttonStyle(.plain)
+                }
+                Spacer()
+            }.padding(14).frame(width: 168).background(.thinMaterial)
+            Divider()
+            if let tool = Tool.all.first(where: { $0.id == selected }) {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(tool.title).font(.largeTitle.bold())
+                    Text(tool.summary).foregroundStyle(.secondary)
+                    Divider()
+                    ForEach(tool.instructions.indices, id: \.self) { i in
+                        Label(tool.instructions[i], systemImage: "\(i+1).circle").fixedSize(
+                            horizontal: false, vertical: true)
+                    }
+                    Spacer()
+                    Text("Missing the action? Enable it under Finder extensions.").font(.callout).foregroundStyle(
+                        .secondary)
+                    Button("Open System Settings…") { SMAppService.openSystemSettingsLoginItems() }
+                }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }.frame(width: 600, height: 380).tint(Color(red: 0.35, green: 0.49, blue: 0.31))
     }
 }

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
 <key>CFBundleDisplayName</key><string>MacToolbox Transform</string>
-<key>CFBundleIconFile</key><string>MacToolbox.icns</string>
+<key>CFBundleIconFile</key><string>Action.icns</string>
 <key>NSExtension</key><dict>
-<key>NSExtensionPointIdentifier</key><string>com.apple.ui-services</string>
-<key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).ActionViewController</string>
+<key>NSExtensionPointIdentifier</key><string>com.apple.services</string>
+<key>NSExtensionPrincipalClass</key><string>$(PRODUCT_MODULE_NAME).ActionHandler</string>
 <key>NSExtensionAttributes</key><dict>
-<key>NSExtensionServiceRoleType</key><string>NSExtensionServiceRoleTypeEditor</string>
+<key>NSExtensionServiceRoleType</key><string>NSExtensionServiceRoleTypeViewer</string>
 <key>NSExtensionServiceAllowsFinderPreviewItem</key><true/>
 <key>NSExtensionServiceFinderPreviewLabel</key><string>MacToolbox Transform</string>
 <key>NSExtensionServiceFinderPreviewIconName</key><string>TransformTemplate</string>

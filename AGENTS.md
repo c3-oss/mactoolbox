@@ -2,8 +2,8 @@
 
 Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, file suffixes, and documentation in US English. The action name is `MacToolbox Transform`.
 
-- `MacToolbox/` contains the SwiftUI setup window.
-- `TransformAction/` owns Finder activation, temporary files, and the Quick Action panel.
+- `MacToolbox/` contains the menu bar, catalog, update client, Transform panel, and sandbox folder grants.
+- `TransformAction/` owns Finder activation and the URL handoff to the app.
 - `TransformCore/` owns Image I/O, sizing, and file naming.
 - `TransformTests/` creates its own test images.
 

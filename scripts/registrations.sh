@@ -11,7 +11,7 @@ for config in Debug Release; do
         "$lsregister" -u "$app" >/dev/null 2>&1 || true
     fi
 done
-app="$HOME/Applications/MacToolbox.app"
+app="/Applications/MacToolbox.app"
 if [[ -d "$app/$plugin" ]]; then
     "$lsregister" -f "$app"
     pluginkit -a "$app/$plugin"

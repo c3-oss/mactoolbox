@@ -8,7 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		38862F37DDC28F8B4CF314FE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9381ED1C10161EFE4D3BC1E7 /* Assets.xcassets */; };
+		4E7722776D9FEDC449794BB0 /* Updates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B26A3E681FF9C7164B89155 /* Updates.swift */; };
+		547B6352207DE2059CD1A989 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35A003D8A4BCCC46C148CE48 /* Panel.swift */; };
 		6240A7A5336ABBE18D070FE6 /* libTransformCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E0FAC7B497430A4320A56956 /* libTransformCore.a */; };
+		66CFF96FDDF163ACA0FBE0A8 /* libTransformCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E0FAC7B497430A4320A56956 /* libTransformCore.a */; };
+		7B4CC56D8C53FF453D862790 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 6BD5F82F20653AF679F704F8 /* Sparkle */; };
 		7D682839690A285302621E56 /* TransformAction.appex in Embed Extensions */ = {isa = PBXBuildFile; fileRef = 3086849A5AC6BE4F5CC1D241 /* TransformAction.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		825A9DA084991D5FF72F4F03 /* libTransformCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = E0FAC7B497430A4320A56956 /* libTransformCore.a */; };
 		831796BD25EF3D84CEBD62A9 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D92B4477E82AD37507BA27 /* Cocoa.framework */; };
@@ -17,13 +21,20 @@
 		B5E7D02C338D5CC95C761596 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0CA3543BA0EF21319E38855 /* Main.swift */; };
 		BF6124B89B6C129230EEAFA0 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D92B4477E82AD37507BA27 /* Cocoa.framework */; };
 		D0E7060AF52A36346F18515A /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D92B4477E82AD37507BA27 /* Cocoa.framework */; };
+		DDFE043CF8989395E38355BE /* Action.icns in Resources */ = {isa = PBXBuildFile; fileRef = 10360A4C28BD72C7C03CEBDF /* Action.icns */; };
 		E69012ED21CFAED490BE21F7 /* MacToolbox.icns in Resources */ = {isa = PBXBuildFile; fileRef = F48426CF1428F6E504E38205 /* MacToolbox.icns */; };
-		15CF273C4C539A004B03E995 /* MacToolbox.icns in Resources */ = {isa = PBXBuildFile; fileRef = F48426CF1428F6E504E38205 /* MacToolbox.icns */; };
 		F290C323BA323ECB2CAD13EF /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F96E520481C2EE95D30CB2 /* Action.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		23205FEB64EEBF7ADC6D61FA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F23334DA62A4A000E31FA098 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E4EB93BF546CACA5AEBAD4C7;
+			remoteInfo = TransformCore;
+		};
+		9F02015BEC7B1513C355E6E5 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = F23334DA62A4A000E31FA098 /* Project object */;
 			proxyType = 1;
@@ -61,7 +72,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		10360A4C28BD72C7C03CEBDF /* Action.icns */ = {isa = PBXFileReference; includeInIndex = 1; path = Action.icns; sourceTree = "<group>"; };
+		2B26A3E681FF9C7164B89155 /* Updates.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Updates.swift; sourceTree = "<group>"; };
 		3086849A5AC6BE4F5CC1D241 /* TransformAction.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TransformAction.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		35A003D8A4BCCC46C148CE48 /* Panel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
 		4D91DA6D3E3F8E70B00369E2 /* MacToolbox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacToolbox.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		83D37B5685E30DB793AB2A67 /* Transform.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Transform.swift; sourceTree = "<group>"; };
 		9381ED1C10161EFE4D3BC1E7 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -87,6 +101,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				831796BD25EF3D84CEBD62A9 /* Cocoa.framework in Frameworks */,
+				7B4CC56D8C53FF453D862790 /* Sparkle in Frameworks */,
+				66CFF96FDDF163ACA0FBE0A8 /* libTransformCore.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,6 +144,8 @@
 			children = (
 				D0CA3543BA0EF21319E38855 /* Main.swift */,
 				F48426CF1428F6E504E38205 /* MacToolbox.icns */,
+				35A003D8A4BCCC46C148CE48 /* Panel.swift */,
+				2B26A3E681FF9C7164B89155 /* Updates.swift */,
 			);
 			name = MacToolbox;
 			path = MacToolbox;
@@ -138,6 +156,7 @@
 			children = (
 				A1F96E520481C2EE95D30CB2 /* Action.swift */,
 				9381ED1C10161EFE4D3BC1E7 /* Assets.xcassets */,
+				10360A4C28BD72C7C03CEBDF /* Action.icns */,
 			);
 			name = TransformAction;
 			path = TransformAction;
@@ -214,8 +233,12 @@
 			);
 			dependencies = (
 				17F97C3F44C52F96A464FA10 /* PBXTargetDependency */,
+				02A2886F4EB411CEB50A5B07 /* PBXTargetDependency */,
 			);
 			name = MacToolbox;
+			packageProductDependencies = (
+				6BD5F82F20653AF679F704F8 /* Sparkle */,
+			);
 			productName = MacToolbox;
 			productReference = 4D91DA6D3E3F8E70B00369E2 /* MacToolbox.app */;
 			productType = "com.apple.product-type.application";
@@ -287,11 +310,14 @@
 			developmentRegion = "en-US";
 			hasScannedForEncodings = 0;
 			knownRegions = (
-                "en-US",
+				"en-US",
 				Base,
 			);
 			mainGroup = 32927D499E9C2C2423A0D577;
 			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				976A56949741BEB8CFC05DC7 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 924479FD7DCBF884C84D6FF1 /* Products */;
 			projectDirPath = "";
@@ -311,7 +337,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				38862F37DDC28F8B4CF314FE /* Assets.xcassets in Resources */,
-				15CF273C4C539A004B03E995 /* MacToolbox.icns in Resources */,
+				DDFE043CF8989395E38355BE /* Action.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -346,6 +372,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				B5E7D02C338D5CC95C761596 /* Main.swift in Sources */,
+				547B6352207DE2059CD1A989 /* Panel.swift in Sources */,
+				4E7722776D9FEDC449794BB0 /* Updates.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -368,6 +396,12 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		02A2886F4EB411CEB50A5B07 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TransformCore;
+			target = E4EB93BF546CACA5AEBAD4C7 /* TransformCore */;
+			targetProxy = 9F02015BEC7B1513C355E6E5 /* PBXContainerItemProxy */;
+		};
 		17F97C3F44C52F96A464FA10 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = TransformAction;
@@ -395,14 +429,14 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEFINES_MODULE = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				EXECUTABLE_PREFIX = lib;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformCore;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -415,12 +449,12 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformTests;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -434,14 +468,14 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEFINES_MODULE = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				EXECUTABLE_PREFIX = lib;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformCore;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -454,12 +488,12 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformTests;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -472,19 +506,20 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MacToolbox/App.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacToolbox/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -497,14 +532,14 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TransformAction/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformAction;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -518,14 +553,14 @@
 				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TransformAction/Info.plist;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images.TransformAction;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -653,19 +688,20 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = MacToolbox/App.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				ENABLE_APP_SANDBOX = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = MacToolbox/Info.plist;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.mactoolbox.images;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -721,6 +757,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		976A56949741BEB8CFC05DC7 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6BD5F82F20653AF679F704F8 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 976A56949741BEB8CFC05DC7 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F23334DA62A4A000E31FA098 /* Project object */;
 }

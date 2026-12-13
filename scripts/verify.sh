@@ -14,3 +14,8 @@ for bundle in "$app" "$ext"; do
 done
 [[ $(plutil -extract CFBundleDisplayName raw "$ext/Contents/Info.plist") == 'MacToolbox Transform' ]]
 test -s "$ext/Contents/Resources/Assets.car"
+test -x "$app/Contents/Frameworks/Sparkle.framework/Sparkle"
+[[ $(plutil -extract LSUIElement raw "$app/Contents/Info.plist") == true ]]
+[[ $(plutil -extract SURequireSignedFeed raw "$app/Contents/Info.plist") == true ]]
+[[ $(plutil -extract SUVerifyUpdateBeforeExtraction raw "$app/Contents/Info.plist") == true ]]
+[[ $(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Contents/Info.plist") == com.apple.services ]]
