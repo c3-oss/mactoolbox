@@ -7,11 +7,11 @@
 
 # `MacToolbox`
 
-> a native menu bar toolbox for macOS
+> a Swiss Army knife for macOS
 
 > **toolbox** /ˈtuːl.bɑːks/ &nbsp;*noun*
 > A place to keep the tools you reach for most often.
-> Open the toolbox from your menu bar or reach Transform in Finder.
+> MacToolbox brings those tools together in one native app.
 
 <img src="docs/screenshots/transform.png" alt="The MacToolbox Transform Quick Action with conversion, compression, and resize presets" width="456">
 
@@ -46,14 +46,21 @@ each original. Everything runs locally.
 
 Copies retain visual orientation and compatible color profiles. Personal metadata,
 including GPS and camera details, is stripped. JPG uses white behind transparent pixels.
-See [INTENT.md](INTENT.md) for the project’s scope.
 
 
 ## Install
 
-Download the universal DMG from [Releases](https://github.com/c3-oss/mactoolbox/releases).
+Install with [Homebrew](https://github.com/c3-oss/homebrew-mactoolbox) on macOS 14 or later.
+
+```sh
+brew tap c3-oss/mactoolbox
+brew trust --cask c3-oss/mactoolbox/mactoolbox
+brew install --cask c3-oss/mactoolbox/mactoolbox
+```
+
+Or download the universal DMG from [Releases](https://github.com/c3-oss/mactoolbox/releases).
 Drag MacToolbox to Applications, eject the disk image, and open the app.
-Keep one copy installed. The app supports macOS 14 or later on Apple silicon and Intel.
+Keep one copy installed. The app supports Apple silicon and Intel.
 
 Regular releases use Developer ID signing and Apple notarization. Development prereleases use ad hoc signing and may be blocked by Gatekeeper. See the [installation notes](docs/release-notes.md).
 
@@ -65,13 +72,13 @@ enable it under Finder extensions. You can close the MacToolbox window afterward
 
 ## Menu bar
 
-<img src="docs/screenshots/menu-bar.png" alt="Monochrome Guava menu bar icon" width="36">
+<img src="docs/screenshots/menu-bar.png" alt="MacToolbox menu bar icon" width="36">
 
-The first launch opens the tool catalog. Close the window to keep MacToolbox in the menu bar without a Dock icon. Use **Open MacToolbox…** to return. **Launch at Login** is off by default.
+The first launch opens the tool catalog. Close the window to keep MacToolbox in the menu bar without a Dock icon.
 
 <img src="docs/screenshots/catalog.png" alt="MacToolbox tool catalog" width="540">
 
-MacToolbox checks daily while running. Use **Check Automatically** to change this or **Check for Updates…** to check immediately. Approve an update to install it after closing any Transform panels. Version 0.3.0 and later use public downloads. If an older build prompts for a GitHub token, install the latest DMG once and revoke any token dedicated to MacToolbox.
+Choose **Open MacToolbox → Settings** to manage **Launch at Login** and **Automatically Check for Updates**. MacToolbox checks daily while running. Choose **Check for Updates** in the menu bar for a manual check. Approve an update to install it after closing any Transform panels.
 
 ## First transformation
 
@@ -119,32 +126,6 @@ handles this automatically.
 
 The shared scheme builds a SwiftUI host app and an AppKit Action Extension.
 TransformCore uses Image I/O and Core Image. Xcode resolves Sparkle for app updates.
-
-
-## Documentation map
-
-| Document | Contents |
-| --- | --- |
-| [Intent](INTENT.md) | Product goals and scope |
-| [Testing](docs/testing.md) | Automated tests and Finder checks |
-| [Agent guide](AGENTS.md) | Project structure and development workflow |
-
-
-## For AI agents
-
-Start with [INTENT.md](INTENT.md) and [AGENTS.md](AGENTS.md).
-Claude Code and Codex share [three project skills](.agents/skills) covering
-development, image processing, and Finder integration.
-
-
-## Releases
-
-Push a tag such as `v0.3.0` after CI passes on `master`. The release workflow runs CI again,
-builds a universal DMG, checks the mounted app and extension, and publishes the DMG,
-SHA-256 checksums, and signed Sparkle feed on GitHub. For a local package, run `scripts/package.sh`
-after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
-
-[Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Guava (08) with monochrome versions for the menu bar and Finder.
 
 
 ## License
