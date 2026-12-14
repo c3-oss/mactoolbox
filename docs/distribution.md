@@ -20,3 +20,9 @@ The release workflow uses these repository secrets.
 - `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID`, and `APPLE_API_PRIVATE_KEY_BASE64` identify an App Store Connect team API key authorized for notarization. Encode the entire P8 file.
 
 Set the Actions variable `MACOS_SIGNING_MODE` to `developer-id` before tagging. This mode requires all credentials. It enables hardened runtime, signs Sparkle helpers and app bundles inside out, signs and notarizes the DMG, staples and validates the ticket, and assesses Gatekeeper before publishing a regular release. Confirm installation and updates on a clean Mac before wider distribution.
+
+## Notarization status
+
+Developer ID releases keep the submitted DMG in a draft until Apple accepts it. The draft description holds the submission ID and SHA-256 digest. Finalize notarization checks immediately and every 30 minutes while a draft is pending. You can also run that workflow manually.
+
+An in-progress submission keeps its original disk image. An invalid submission requires review in the Apple notary log. After acceptance, the workflow verifies the digest and team, staples the ticket, checks Gatekeeper, and signs the final update. The [Homebrew tap](https://github.com/c3-oss/homebrew-mactoolbox) checks stable releases hourly.

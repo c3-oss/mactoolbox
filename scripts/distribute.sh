@@ -44,8 +44,9 @@ dmg="build/dist/MacToolbox-$version-universal.dmg"
 "${sign[@]}" "$dmg"
 key="$dir/AuthKey_$APPLE_API_KEY_ID.p8"
 printf '%s' "$APPLE_API_PRIVATE_KEY_BASE64" | base64 -D > "$key"
-xcrun notarytool submit "$dmg" --key "$key" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER_ID" --wait
-xcrun stapler staple "$dmg"
-xcrun stapler validate "$dmg"
-spctl --assess --type open --context context:primary-signature "$dmg"
-(cd build/dist && shasum -a 256 "$(basename "$dmg")" > checksums.txt && shasum -a 256 -c checksums.txt)
+xcrun notarytool submit "$dmg" --key "$key" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER_ID" \
+    --output-format json > "$dir/submission.json"
+id=$(plutil -extract id raw "$dir/submission.json")
+[[ "$id" =~ ^[a-fA-F0-9-]{36}$ ]]
+digest=$(shasum -a 256 "$dmg" | awk '{print $1}')
+jq -n --arg id "$id" --arg digest "$digest" '{id:$id, sha256:$digest}' > build/dist/request.json

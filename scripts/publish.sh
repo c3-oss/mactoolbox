@@ -1,24 +1,24 @@
 #!/bin/bash
 set -euo pipefail
 : "${SPARKLE_PRIVATE_KEY:?}"
-version=${GITHUB_REF_NAME#v}
-build=$(plutil -extract CFBundleVersion raw build/Build/Products/Release/MacToolbox.app/Contents/Info.plist)
+tag=${RELEASE_TAG:-$GITHUB_REF_NAME}
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+version=${tag#v}
+plist=${RELEASE_PLIST:-build/Build/Products/Release/MacToolbox.app/Contents/Info.plist}
+build=$(plutil -extract CFBundleVersion raw "$plist")
 sign() {
     printf '%s' "$SPARKLE_PRIVATE_KEY" | build/SourcePackages/artifacts/sparkle/Sparkle/bin/sign_update --ed-key-file - "$@"
 }
 dmg="build/dist/MacToolbox-$version-universal.dmg"
 sig=$(sign -p "$dmg")
 sign --verify "$dmg" "$sig"
-options=(--verify-tag --draft --generate-notes --title "MacToolbox $GITHUB_REF_NAME")
 if [[ "$MACOS_SIGNING_MODE" == development ]]; then
-    options+=(--prerelease)
-    notice="Development build with ad hoc signing. Gatekeeper may block this download."
+    gh release create "$tag" "$dmg" build/dist/checksums.txt --verify-tag --draft --prerelease \
+        --title "MacToolbox $tag" --notes "Development build with ad hoc signing. Gatekeeper may block this download."
 else
-    notice="Signed with Developer ID and notarized by Apple."
+    [[ $(gh release view "$tag" --json isDraft --jq .isDraft) == true ]]
 fi
-options+=(--notes "$(printf '%s\n\n' "$notice"; cat docs/release-notes.md)")
-gh release create "$GITHUB_REF_NAME" "$dmg" build/dist/checksums.txt "${options[@]}"
-url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$(basename "$dmg")"
+url="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$(basename "$dmg")"
 feed=build/dist/appcast.xml
 cat > "$feed" <<XML
 <?xml version="1.0" encoding="utf-8"?>
@@ -39,15 +39,24 @@ cat > "$feed" <<XML
 XML
 sign "$feed"
 sign --verify "$feed"
-xcrun swift scripts/check-update.swift build/Build/Products/Release/MacToolbox.app/Contents/Info.plist "$feed" "$dmg"
-gh release upload "$GITHUB_REF_NAME" "$feed"
+xcrun swift scripts/check-update.swift "$plist" "$feed" "$dmg"
+if [[ "$MACOS_SIGNING_MODE" == developer-id ]]; then
+    gh release upload "$tag" "$dmg" build/dist/checksums.txt "$feed" --clobber
+else
+    gh release upload "$tag" "$feed" --clobber
+fi
 repo="repos/$GITHUB_REPOSITORY"
 if ! gh api "$repo/git/ref/heads/updates" --silent 2>/dev/null; then
     gh api "$repo/git/refs" -f ref=refs/heads/updates -f sha="$(git rev-parse HEAD)" --silent
 fi
-args=(-f branch=updates -f message="Publish $GITHUB_REF_NAME" -f content="$(base64 < "$feed" | tr -d '\n')")
+args=(-f branch=updates -f message="chore(updates): publish $tag" -f content="$(base64 < "$feed" | tr -d '\n')")
 if sha=$(gh api "$repo/contents/appcast.xml?ref=updates" --jq .sha 2>/dev/null); then
     args+=(-f sha="$sha")
 fi
-gh release edit "$GITHUB_REF_NAME" --draft=false
+if [[ "$MACOS_SIGNING_MODE" == developer-id ]]; then
+    { printf 'Signed with Developer ID and notarized by Apple.\n\n'; cat docs/release-notes.md; } > build/dist/notes.md
+    gh release edit "$tag" --draft=false --title "MacToolbox $tag" --notes-file build/dist/notes.md
+else
+    gh release edit "$tag" --draft=false
+fi
 gh api -X PUT "$repo/contents/appcast.xml" "${args[@]}" --silent
