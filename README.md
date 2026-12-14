@@ -1,7 +1,6 @@
-[![CI](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml)
-[![Release](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-v0.3.0-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.3.0)
-[![CC0](https://img.shields.io/badge/license-CC0_1.0-lightgrey?style=flat-square)](LICENSE)
+[![CI][ci-shield]][ci-url]
+[![Release][rel-shield]][rel-url]
+[![GitHub tag][tag-shield]][tag-url]
 [![macOS][mac-shield]][mac-url]
 [![Swift][swift-shield]][swift-url]
 [![Finder][finder-shield]][finder-url]
@@ -25,6 +24,12 @@ Select the photos, open **MacToolbox Transform**, and choose **Customize**. Set 
 to JPG, the scale to 20%, and the quality to 80. MacToolbox saves a new copy beside
 each original. Everything runs locally.
 
+[ci-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/mactoolbox/ci.yml?label=ci&logo=github&style=flat-square
+[ci-url]: https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml
+[rel-shield]: https://img.shields.io/github/actions/workflow/status/c3-oss/mactoolbox/release.yml?label=release&logo=github&style=flat-square
+[rel-url]: https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml
+[tag-shield]: https://img.shields.io/github/tag/c3-oss/mactoolbox.svg?logo=git&logoColor=FFF&style=flat-square
+[tag-url]: https://github.com/c3-oss/mactoolbox/releases
 [mac-shield]: https://img.shields.io/badge/macOS-14%2B-black?logo=apple&style=flat-square
 [mac-url]: #install
 [swift-shield]: https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white&style=flat-square
@@ -145,3 +150,8 @@ after building Release. Outputs go to `build/dist/`. See [distribution](docs/dis
 ## License
 
 MacToolbox’s original code, documentation, and artwork are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). [Sparkle and its bundled dependencies](Sparkle-LICENSE.txt) retain their respective licenses.
+
+[![License][cc-shield]][cc-url]
+
+[cc-shield]: .github/assets/cc-0.svg
+[cc-url]: https://creativecommons.org/publicdomain/zero/1.0/
