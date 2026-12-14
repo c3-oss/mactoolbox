@@ -1,9 +1,9 @@
 {
   "images": [
-    { "filename": "GuavaFinder.svg", "idiom": "universal" },
+    { "filename": "FinderAction.svg", "idiom": "universal" },
     {
       "appearances": [{ "appearance": "luminosity", "value": "dark" }],
-      "filename": "GuavaFinderDark.svg",
+      "filename": "FinderActionDark.svg",
       "idiom": "universal"
     }
   ],

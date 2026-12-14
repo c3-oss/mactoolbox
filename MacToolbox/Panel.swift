@@ -262,7 +262,7 @@ struct Panel: View {
             Button {
                 custom = true
             } label: {
-                Label("Customize…", systemImage: "slider.horizontal.3")
+                Label("Customize", systemImage: "slider.horizontal.3")
             }.buttonStyle(.link).foregroundStyle(.primary)
         }.controlSize(.large)
     }

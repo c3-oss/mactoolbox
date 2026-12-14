@@ -9,8 +9,8 @@
 <key>NSExtensionServiceRoleType</key><string>NSExtensionServiceRoleTypeViewer</string>
 <key>NSExtensionServiceAllowsFinderPreviewItem</key><true/>
 <key>NSExtensionServiceFinderPreviewLabel</key><string>MacToolbox Transform</string>
-<key>NSExtensionServiceFinderPreviewIconName</key><string>GuavaFinder</string>
-<key>NSExtensionServiceTouchBarIconName</key><string>GuavaTemplate</string>
+<key>NSExtensionServiceFinderPreviewIconName</key><string>FinderAction</string>
+<key>NSExtensionServiceTouchBarIconName</key><string>MenuBarTemplate</string>
 <key>NSExtensionActivationRule</key>
 <string>SUBQUERY(extensionItems, $i, $i.attachments.@count &gt; 0 AND SUBQUERY($i.attachments, $a, ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.jpeg" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.png" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.heic" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.heif" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.tiff" OR ANY $a.registeredTypeIdentifiers UTI-CONFORMS-TO "public.avif").@count == $i.attachments.@count).@count == 1 AND extensionItems.@count == 1</string>
 </dict></dict></dict></plist>

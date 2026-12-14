@@ -5,10 +5,10 @@ import SwiftUI
 struct MacToolbox: App {
     @NSApplicationDelegateAdaptor(Host.self) var host
     var body: some Scene {
-        MenuBarExtra("MacToolbox", image: "GuavaTemplate") {
-            Button("Open MacToolbox…") { host.open() }.keyboardShortcut("o")
+        MenuBarExtra("MacToolbox", image: "MenuBarTemplate") {
+            Button("Open MacToolbox") { host.open() }.keyboardShortcut("o")
             Divider()
-            Button("Check for Updates…") { host.updates.check() }
+            Button("Check for Updates") { host.updates.check() }
             Toggle(
                 "Check Automatically",
                 isOn: Binding(
@@ -107,7 +107,7 @@ struct Tool: Identifiable {
     let instructions: [String]
     static let all = [
         Tool(
-            id: "transform", title: "Transform", icon: "Guava",
+            id: "transform", title: "Transform", icon: "ToolIcon",
             summary: "Convert, compress, or resize images in Finder.",
             instructions: [
                 "Select one or more images in Finder.", "Right-click and choose Quick Actions → MacToolbox Transform.",
@@ -147,7 +147,7 @@ struct Catalog: View {
                     Spacer()
                     Text("Missing the action? Enable it under Finder extensions.").font(.callout).foregroundStyle(
                         .secondary)
-                    Button("Open System Settings…") { SMAppService.openSystemSettingsLoginItems() }
+                    Button("Open System Settings") { SMAppService.openSystemSettingsLoginItems() }
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
             }
         }.frame(width: 600, height: 380)

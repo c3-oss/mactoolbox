@@ -20,7 +20,7 @@ test -x "$app/Contents/Frameworks/Sparkle.framework/Sparkle"
 [[ $(plutil -extract SUVerifyUpdateBeforeExtraction raw "$app/Contents/Info.plist") == true ]]
 [[ $(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$ext/Contents/Info.plist") == com.apple.services ]]
 test -s "$app/Contents/Resources/Assets.car"
-[[ $(plutil -extract NSExtension.NSExtensionAttributes.NSExtensionServiceFinderPreviewIconName raw "$ext/Contents/Info.plist") == GuavaFinder ]]
+[[ $(plutil -extract NSExtension.NSExtensionAttributes.NSExtensionServiceFinderPreviewIconName raw "$ext/Contents/Info.plist") == FinderAction ]]
 [[ $(plutil -extract SUFeedURL raw "$app/Contents/Info.plist") == https://raw.githubusercontent.com/c3-oss/mactoolbox/updates/appcast.xml ]]
 test -s "$app/Contents/Resources/LICENSE"
 test -s "$app/Contents/Resources/Sparkle-LICENSE.txt"
