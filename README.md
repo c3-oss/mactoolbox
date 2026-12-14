@@ -149,9 +149,17 @@ after building Release. Outputs go to `build/dist/`. See [distribution](docs/dis
 
 ## License
 
-MacToolbox’s original code, documentation, and artwork are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). [Sparkle and its bundled dependencies](Sparkle-LICENSE.txt) retain their respective licenses.
+To the extent possible under law, [Caian Ertl][me] has waived __all copyright
+and related or neighboring rights to this work__. In the spirit of _freedom of
+information_, I encourage you to fork, modify, change, share, or do whatever
+you like with this project! [`^C ^V`][kopimi]
 
 [![License][cc-shield]][cc-url]
 
+[me]: https://github.com/upsetbit
 [cc-shield]: .github/assets/cc-0.svg
 [cc-url]: https://creativecommons.org/publicdomain/zero/1.0/
+[kopimi]: https://kopimi.com
+
+The [CC0 dedication](LICENSE) covers MacToolbox’s original code, documentation, and artwork.
+[Sparkle and its bundled dependencies](Sparkle-LICENSE.txt) retain their respective licenses.
