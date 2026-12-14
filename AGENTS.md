@@ -12,4 +12,4 @@ Shared project skills live under `.agents/skills/` and are linked from `.claude/
 
 ## Commits
 
-Use Conventional Commits in US English. Start each subject with a type and an optional scope, such as `feat(finder): use Guava for Quick Actions`. Group changes by logical purpose and commit each group separately.
+Use Conventional Commits in US English. Start each subject with a type and an optional scope, such as `feat(finder): support multiple images`. Group changes by logical purpose and commit each group separately.
