@@ -1,5 +1,7 @@
 # Distribution
 
+Write the changes users will see in `docs/releases/vX.Y.Z.md`. Run `scripts/check-release-notes.sh vX.Y.Z` before tagging. The release body comes directly from that file.
+
 Tag a passing commit on `master` with a new semantic version. The Release workflow reruns CI, builds both architectures, and mounts the drag-and-drop DMG to check the app and Applications shortcut. The release workflow run number plus one is the Sparkle build number. Keep it increasing.
 
 ## Development

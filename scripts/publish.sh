@@ -4,6 +4,8 @@ set -euo pipefail
 tag=${RELEASE_TAG:-$GITHUB_REF_NAME}
 [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
 version=${tag#v}
+scripts/check-release-notes.sh "$tag"
+notes="docs/releases/$tag.md"
 plist=${RELEASE_PLIST:-build/Build/Products/Release/MacToolbox.app/Contents/Info.plist}
 build=$(plutil -extract CFBundleVersion raw "$plist")
 sign() {
@@ -14,7 +16,7 @@ sig=$(sign -p "$dmg")
 sign --verify "$dmg" "$sig"
 if [[ "$MACOS_SIGNING_MODE" == development ]]; then
     gh release create "$tag" "$dmg" build/dist/checksums.txt --verify-tag --draft --prerelease \
-        --title "MacToolbox $tag" --notes "Development build with ad hoc signing. Gatekeeper may block this download."
+        --title "MacToolbox $tag" --notes-file "$notes"
 else
     [[ $(gh release view "$tag" --json isDraft --jq .isDraft) == true ]]
 fi
@@ -27,7 +29,7 @@ cat > "$feed" <<XML
 <title>MacToolbox</title>
 <sparkle:bundleIdentifier>dev.mactoolbox.images</sparkle:bundleIdentifier>
 <item>
-<title>MacToolbox $version ($MACOS_SIGNING_MODE)</title>
+<title>MacToolbox $version</title>
 <pubDate>$(LC_ALL=C date -u '+%a, %d %b %Y %H:%M:%S +0000')</pubDate>
 <sparkle:version>$build</sparkle:version>
 <sparkle:shortVersionString>$version</sparkle:shortVersionString>
@@ -53,10 +55,5 @@ args=(-f branch=updates -f message="chore(updates): publish $tag" -f content="$(
 if sha=$(gh api "$repo/contents/appcast.xml?ref=updates" --jq .sha 2>/dev/null); then
     args+=(-f sha="$sha")
 fi
-if [[ "$MACOS_SIGNING_MODE" == developer-id ]]; then
-    { printf 'Signed with Developer ID and notarized by Apple.\n\n'; cat docs/release-notes.md; } > build/dist/notes.md
-    gh release edit "$tag" --draft=false --title "MacToolbox $tag" --notes-file build/dist/notes.md
-else
-    gh release edit "$tag" --draft=false
-fi
+gh release edit "$tag" --draft=false --title "MacToolbox $tag" --notes-file "$notes"
 gh api -X PUT "$repo/contents/appcast.xml" "${args[@]}" --silent
