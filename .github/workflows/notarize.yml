@@ -29,6 +29,8 @@ jobs:
   publish:
     needs: pending
     if: needs.pending.outputs.tag != ''
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
     runs-on: xcode-27
     timeout-minutes: 15
     permissions:
@@ -52,6 +54,7 @@ jobs:
         if: steps.apple.outputs.accepted == 'true'
         run: ./build.sh -resolvePackageDependencies
       - name: Publish notarized release and signed feed
+        id: publish
         if: steps.apple.outputs.accepted == 'true'
         env:
           MACOS_SIGNING_MODE: developer-id
@@ -59,3 +62,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: scripts/publish.sh
+  homebrew:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    uses: ./.github/workflows/homebrew.yml
+    secrets:
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

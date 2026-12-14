@@ -27,4 +27,10 @@ Set the Actions variable `MACOS_SIGNING_MODE` to `developer-id` before tagging. 
 
 Developer ID releases keep the submitted DMG in a draft until Apple accepts it. The draft description holds the submission ID and SHA-256 digest. Finalize notarization checks immediately and every 30 minutes while a draft is pending. You can also run that workflow manually.
 
-An in-progress submission keeps its original disk image. An invalid submission requires review in the Apple notary log. After acceptance, the workflow verifies the digest and team, staples the ticket, checks Gatekeeper, and signs the final update. The [Homebrew tap](https://github.com/c3-oss/homebrew-mactoolbox) checks stable releases hourly.
+An in-progress submission keeps its original disk image. An invalid submission requires review in the Apple notary log. After acceptance, the workflow verifies the digest and team, staples the ticket, checks Gatekeeper, and signs the final update.
+
+## Homebrew
+
+After publishing a stable release, **Update Homebrew** starts the [tap workflow](https://github.com/c3-oss/homebrew-mactoolbox/actions/workflows/update.yml) and waits for its result. The tap verifies the DMG against `checksums.txt` before committing the version and SHA-256. It also checks hourly for missed updates.
+
+Set `HOMEBREW_TAP_TOKEN` in MacToolbox Actions secrets to a fine-grained token scoped to `c3-oss/homebrew-mactoolbox` with **Actions → Read and write**. To retry after replacing an expired token, run **Update Homebrew** on `master`. The existing release stays published.
