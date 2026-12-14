@@ -62,8 +62,6 @@ Or download the universal DMG from [Releases](https://github.com/c3-oss/mactoolb
 Drag MacToolbox to Applications, eject the disk image, and open the app.
 Keep one copy installed. The app supports Apple silicon and Intel.
 
-Regular releases use Developer ID signing and Apple notarization. Development prereleases use ad hoc signing and may be blocked by Gatekeeper. See the [installation notes](docs/release-notes.md).
-
 In Finder, right-click an image and open **Quick Actions**.
 If **MacToolbox Transform** is hidden, choose **Customize** (sometimes under **More**) and
 enable it under Finder extensions. You can close the MacToolbox window afterward.
@@ -118,15 +116,7 @@ cd mactoolbox
 scripts/install.sh
 ```
 
-Install Xcode in Applications. The install script builds Release and updates
-`/Applications/MacToolbox.app`. Close any open transform panels first.
-Run `scripts/registrations.sh` after building directly in Xcode with this checkout’s
-build folder to unregister temporary Debug and Release copies. The build wrapper
-handles this automatically.
-
-The shared scheme builds a SwiftUI host app and an AppKit Action Extension.
-TransformCore uses Image I/O and Core Image. Xcode resolves Sparkle for app updates.
-
+Install Xcode in Applications before building. Close any open Transform panels before running the installer. The app installs in `/Applications`.
 
 ## License
 
