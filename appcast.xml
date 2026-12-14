@@ -5,15 +5,15 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
 <title>MacToolbox</title>
 <sparkle:bundleIdentifier>dev.mactoolbox.images</sparkle:bundleIdentifier>
 <item>
-<title>MacToolbox 0.3.1</title>
-<pubDate>Mon, 14 Dec 2026 02:47:58 +0000</pubDate>
-<sparkle:version>7</sparkle:version>
-<sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
+<title>MacToolbox 0.3.2</title>
+<pubDate>Mon, 14 Dec 2026 03:02:17 +0000</pubDate>
+<sparkle:version>8</sparkle:version>
+<sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
 <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-<enclosure url="https://github.com/c3-oss/mactoolbox/releases/download/v0.3.1/MacToolbox-0.3.1-universal.dmg" length="1737552" type="application/octet-stream" sparkle:edSignature="PRM1YVB9QguuqbDDPyubtHMx5OtqUmvyctLYhv+MGmfE/x5Vtoz9XyqG5xJaoi8Ey9kG6eiUO64lVEzDrT46AQ=="></enclosure>
+<enclosure url="https://github.com/c3-oss/mactoolbox/releases/download/v0.3.2/MacToolbox-0.3.2-universal.dmg" length="1737735" type="application/octet-stream" sparkle:edSignature="D6HJ5jEcnzOpP+teD9zivb71IW9h8+QvmTwsOL2enEprgeeCV3PdG4cNWJW1/BxWiFD3bQxmmiJFNKVOLDGZAQ=="></enclosure>
 </item>
 </channel>
 </rss><!-- sparkle-signatures:
-edSignature: c4qPOGzsFRjxNSf6t1Q7/6qFRJFEq43XrfXB8oHR9ooti17sYHGFDk/3PCM1eGl4MX9Ns/NdLObZ5f8i0IobAA==
+edSignature: UB42z7ObIpxBYDchRY52azdDHID4gmmrFi/LQ6rsMf915vs+Rdxg+x2demxbIl2vMMOYxm5kzcweG/mcB3MPBA==
 length: 1054
 -->
