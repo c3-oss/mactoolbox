@@ -9,11 +9,6 @@ struct MacToolbox: App {
             Button("Open MacToolbox") { host.open() }.keyboardShortcut("o")
             Divider()
             Button("Check for Updates") { host.updates.check() }
-            Toggle(
-                "Check Automatically",
-                isOn: Binding(
-                    get: { host.updates.automaticChecks },
-                    set: { host.updates.automaticChecks = $0 }))
             Toggle("Launch at Login", isOn: Binding(get: { host.login }, set: host.setLogin))
             Divider()
             Button("About MacToolbox") {
@@ -66,7 +61,7 @@ final class Host: NSObject, NSApplicationDelegate, ObservableObject, NSWindowDel
         return w
     }
     func open() {
-        if catalog == nil { catalog = makeWindow("MacToolbox", Catalog()) }
+        if catalog == nil { catalog = makeWindow("MacToolbox", Catalog(host: self)) }
         UserDefaults.standard.set(true, forKey: "catalogSeen")
         NSApp.activate()
         catalog?.makeKeyAndOrderFront(nil)
@@ -116,26 +111,24 @@ struct Tool: Identifiable {
     ]
 }
 struct Catalog: View {
+    @ObservedObject var host: Host
     @State private var selected: String? = Tool.all.first?.id
     var body: some View {
         HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Tools").font(.headline).foregroundStyle(.secondary).padding(.horizontal, 10)
                 ForEach(Tool.all) { tool in
-                    Button {
-                        selected = tool.id
-                    } label: {
-                        Label(tool.title, image: tool.icon)
-                            .frame(maxWidth: .infinity, alignment: .leading).padding(10)
-                            .background(
-                                selected == tool.id ? Color.secondary.opacity(0.2) : .clear,
-                                in: RoundedRectangle(cornerRadius: 8))
-                    }.buttonStyle(.plain)
+                    sidebarItem(tool.id) { Label(tool.title, image: tool.icon) }
                 }
                 Spacer()
+                Divider()
+                sidebarItem(nil) { Label("Settings", systemImage: "gearshape") }
+                    .keyboardShortcut(",", modifiers: .command)
             }.padding(14).frame(width: 168).background(.thinMaterial)
             Divider()
-            if let tool = Tool.all.first(where: { $0.id == selected }) {
+            if selected == nil {
+                ToolboxSettings(host: host)
+            } else if let tool = Tool.all.first(where: { $0.id == selected }) {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(tool.title).font(.largeTitle.bold())
                     Text(tool.summary).foregroundStyle(.secondary)
@@ -151,5 +144,50 @@ struct Catalog: View {
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading)
             }
         }.frame(width: 600, height: 380)
+    }
+
+    private func sidebarItem<Content: View>(_ id: String?, @ViewBuilder label: () -> Content) -> some View {
+        Button {
+            selected = id
+        } label: {
+            label().frame(maxWidth: .infinity, alignment: .leading).padding(10)
+                .background(
+                    selected == id ? Color.secondary.opacity(0.2) : .clear,
+                    in: RoundedRectangle(cornerRadius: 8)
+                )
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain)
+    }
+}
+
+private struct ToolboxSettings: View {
+    @ObservedObject var host: Host
+    @State private var automaticChecks: Bool
+
+    init(host: Host) {
+        self.host = host
+        _automaticChecks = State(initialValue: host.updates.automaticChecks)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Settings").font(.largeTitle.bold())
+            Text("General").font(.headline).foregroundStyle(.secondary)
+            Toggle("Launch at Login", isOn: Binding(get: { host.login }, set: host.setLogin))
+            Divider()
+            Text("Updates").font(.headline).foregroundStyle(.secondary)
+            Toggle("Automatically Check for Updates", isOn: $automaticChecks)
+                .onChange(of: automaticChecks) { _, enabled in host.updates.automaticChecks = enabled }
+            Text("MacToolbox checks once a day while it’s running. You choose when to install each update.")
+                .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Check for Updates") { host.updates.check() }
+                Spacer()
+                if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+                    Text("Version \(version)").font(.callout).foregroundStyle(.secondary)
+                }
+            }
+            Spacer(minLength: 0)
+        }.padding(24).frame(maxWidth: .infinity, alignment: .leading).toggleStyle(.switch)
     }
 }
