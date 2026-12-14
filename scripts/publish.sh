@@ -18,8 +18,7 @@ else
 fi
 options+=(--notes "$(printf '%s\n\n' "$notice"; cat docs/release-notes.md)")
 gh release create "$GITHUB_REF_NAME" "$dmg" build/dist/checksums.txt "${options[@]}"
-url=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[] | select(.name|endswith(".dmg")) | .apiUrl')
-[[ "$url" == "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/"* ]]
+url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/$(basename "$dmg")"
 feed=build/dist/appcast.xml
 cat > "$feed" <<XML
 <?xml version="1.0" encoding="utf-8"?>

@@ -9,7 +9,11 @@ struct MacToolbox: App {
             Button("Open MacToolbox…") { host.open() }.keyboardShortcut("o")
             Divider()
             Button("Check for Updates…") { host.updates.check() }
-            Button("Update Access…") { host.updates.configure() }
+            Toggle(
+                "Check Automatically",
+                isOn: Binding(
+                    get: { host.updates.automaticChecks },
+                    set: { host.updates.automaticChecks = $0 }))
             Toggle("Launch at Login", isOn: Binding(get: { host.login }, set: host.setLogin))
             Divider()
             Button("About MacToolbox") {

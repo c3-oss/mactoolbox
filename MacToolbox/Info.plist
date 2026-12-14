@@ -28,8 +28,10 @@
 	<true/>
 	<key>SUEnableInstallerLauncherService</key>
 	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
 	<key>SUFeedURL</key>
-	<string>https://api.github.com/repos/c3-oss/mactoolbox/contents/appcast.xml?ref=updates</string>
+	<string>https://raw.githubusercontent.com/c3-oss/mactoolbox/updates/appcast.xml</string>
 	<key>SUPublicEDKey</key>
 	<string>gS8me4YnKyGpuVzOVHF/Xddv/TLFs9YJU7vIPEa4bcI=</string>
 	<key>SURequireSignedFeed</key>
