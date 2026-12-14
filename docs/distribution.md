@@ -14,7 +14,7 @@ The app reads GitHub content through its API and requests the DMG through the re
 
 ## Developer ID
 
-Once enrollment is active, add these Actions secrets.
+The release workflow uses these repository secrets.
 
 - `APPLE_CERTIFICATE_P12_BASE64` contains a base64-encoded Developer ID Application identity including its private key. Set `APPLE_CERTIFICATE_PASSWORD` and `APPLE_TEAM_ID`.
 - `APPLE_API_KEY_ID`, `APPLE_API_ISSUER_ID`, and `APPLE_API_PRIVATE_KEY_BASE64` identify an App Store Connect team API key authorized for notarization. Encode the entire P8 file.

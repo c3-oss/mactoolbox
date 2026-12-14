@@ -11,10 +11,12 @@ sig=$(sign -p "$dmg")
 sign --verify "$dmg" "$sig"
 options=(--verify-tag --draft --generate-notes --title "MacToolbox $GITHUB_REF_NAME")
 if [[ "$MACOS_SIGNING_MODE" == development ]]; then
-    options+=(--prerelease --notes-file docs/release-notes.md)
+    options+=(--prerelease)
+    notice="Development build with ad hoc signing. Gatekeeper may block this download."
 else
-    options+=(--notes "Signed and notarized for macOS 14 and later. Drag MacToolbox into Applications.")
+    notice="Signed with Developer ID and notarized by Apple."
 fi
+options+=(--notes "$(printf '%s\n\n' "$notice"; cat docs/release-notes.md)")
 gh release create "$GITHUB_REF_NAME" "$dmg" build/dist/checksums.txt "${options[@]}"
 url=$(gh release view "$GITHUB_REF_NAME" --json assets --jq '.assets[] | select(.name|endswith(".dmg")) | .apiUrl')
 [[ "$url" == "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/assets/"* ]]
