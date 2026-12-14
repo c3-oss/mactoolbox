@@ -7,6 +7,13 @@ for bundle in "$app" "$ext"; do
     plist="$bundle/Contents/Info.plist"
     archs=$(xcrun lipo -archs "$bundle/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$plist")")
     [[ " $archs " == *" arm64 "* && " $archs " == *" x86_64 "* ]]
+    for arch in arm64 x86_64; do
+        if [[ $(codesign --display --arch "$arch" --entitlements - --xml "$bundle" |
+            plutil -extract 'com\.apple\.security\.app-sandbox' raw -) != true ]]; then
+            echo "Missing app sandbox entitlement in $bundle ($arch)" >&2
+            exit 1
+        fi
+    done
     test -s "$bundle/Contents/Resources/$(plutil -extract CFBundleIconFile raw "$plist")"
     if [[ -n "${2:-}" ]]; then
         [[ $(plutil -extract CFBundleShortVersionString raw "$plist") == "$2" ]]
