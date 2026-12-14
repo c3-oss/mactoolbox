@@ -1,6 +1,6 @@
 # Distribution
 
-Tag a green main commit with a new semantic version. The Release workflow reruns CI, builds both architectures, and mounts the drag-and-drop DMG to check the app and Applications shortcut. The release workflow run number plus one is the Sparkle build number. Keep it increasing.
+Tag a passing commit on `master` with a new semantic version. The Release workflow reruns CI, builds both architectures, and mounts the drag-and-drop DMG to check the app and Applications shortcut. The release workflow run number plus one is the Sparkle build number. Keep it increasing.
 
 ## Development
 

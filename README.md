@@ -139,7 +139,7 @@ development, image processing, and Finder integration.
 
 ## Releases
 
-Push a tag such as `v0.3.0` after CI passes on main. The release workflow runs CI again,
+Push a tag such as `v0.3.0` after CI passes on `master`. The release workflow runs CI again,
 builds a universal DMG, checks the mounted app and extension, and publishes the DMG,
 SHA-256 checksums, and signed Sparkle feed on GitHub. For a local package, run `scripts/package.sh`
 after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
