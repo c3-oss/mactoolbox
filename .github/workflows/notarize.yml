@@ -13,6 +13,8 @@ concurrency: finalize-notarization
 
 jobs:
   pending:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.lookup.outputs.tag }}
