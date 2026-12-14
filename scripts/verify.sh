@@ -22,3 +22,5 @@ test -x "$app/Contents/Frameworks/Sparkle.framework/Sparkle"
 test -s "$app/Contents/Resources/Assets.car"
 [[ $(plutil -extract NSExtension.NSExtensionAttributes.NSExtensionServiceFinderPreviewIconName raw "$ext/Contents/Info.plist") == GuavaFinder ]]
 [[ $(plutil -extract SUFeedURL raw "$app/Contents/Info.plist") == https://raw.githubusercontent.com/c3-oss/mactoolbox/updates/appcast.xml ]]
+test -s "$app/Contents/Resources/LICENSE"
+test -s "$app/Contents/Resources/Sparkle-LICENSE.txt"

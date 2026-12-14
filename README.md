@@ -1,6 +1,7 @@
 [![CI](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml)
 [![Release](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml)
 [![Version](https://img.shields.io/badge/version-v0.3.0-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.3.0)
+[![CC0](https://img.shields.io/badge/license-CC0_1.0-lightgrey?style=flat-square)](LICENSE)
 [![macOS][mac-shield]][mac-url]
 [![Swift][swift-shield]][swift-url]
 [![Finder][finder-shield]][finder-url]
@@ -143,4 +144,4 @@ after building Release. Outputs go to `build/dist/`. See [distribution](docs/dis
 
 ## License
 
-No public license has been selected.
+MacToolbox’s original code, documentation, and artwork are dedicated to the public domain under [CC0 1.0 Universal](LICENSE). [Sparkle and its bundled dependencies](Sparkle-LICENSE.txt) retain their respective licenses.

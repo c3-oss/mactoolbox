@@ -23,6 +23,8 @@
 		BF6124B89B6C129230EEAFA0 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D92B4477E82AD37507BA27 /* Cocoa.framework */; };
 		D0E7060AF52A36346F18515A /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D92B4477E82AD37507BA27 /* Cocoa.framework */; };
 		DDFE043CF8989395E38355BE /* Action.icns in Resources */ = {isa = PBXBuildFile; fileRef = 10360A4C28BD72C7C03CEBDF /* Action.icns */; };
+		8CD157B6E53961DE33520900 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 97B26060D196CAEA13200500 /* LICENSE */; };
+		8CD157B6E53961DE33520901 /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 97B26060D196CAEA13200501 /* Sparkle-LICENSE.txt */; };
 		E69012ED21CFAED490BE21F7 /* MacToolbox.icns in Resources */ = {isa = PBXBuildFile; fileRef = F48426CF1428F6E504E38205 /* MacToolbox.icns */; };
 		F290C323BA323ECB2CAD13EF /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1F96E520481C2EE95D30CB2 /* Action.swift */; };
 /* End PBXBuildFile section */
@@ -86,6 +88,8 @@
 		D0CA3543BA0EF21319E38855 /* Main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
 		DBFD98DCE361BAC26BB6D1C2 /* Tests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
 		E0FAC7B497430A4320A56956 /* libTransformCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libTransformCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		97B26060D196CAEA13200500 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = "LICENSE"; sourceTree = "<group>"; };
+		97B26060D196CAEA13200501 /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sparkle-LICENSE.txt"; sourceTree = "<group>"; };
 		F48426CF1428F6E504E38205 /* MacToolbox.icns */ = {isa = PBXFileReference; includeInIndex = 1; path = MacToolbox.icns; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -131,6 +135,8 @@
 		32927D499E9C2C2423A0D577 = {
 			isa = PBXGroup;
 			children = (
+				97B26060D196CAEA13200500 /* LICENSE */,
+				97B26060D196CAEA13200501 /* Sparkle-LICENSE.txt */,
 				924479FD7DCBF884C84D6FF1 /* Products */,
 				C21703AEC83FA41C69136B24 /* Frameworks */,
 				517E5C1A439636B01A49DE05 /* MacToolbox */,
@@ -347,6 +353,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD3464FCCAAC67B8E1927BD8 /* Assets.xcassets in Resources */,
+				8CD157B6E53961DE33520900 /* LICENSE in Resources */,
+				8CD157B6E53961DE33520901 /* Sparkle-LICENSE.txt in Resources */,
 				E69012ED21CFAED490BE21F7 /* MacToolbox.icns in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
