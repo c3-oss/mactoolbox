@@ -23,4 +23,4 @@ After installing, repeat both builds. Check General → Login Items → Extensio
 1. Install with `scripts/install.sh`. Verify the first launch shows the catalog. Close it and reopen it from the menu bar. Check that no Dock icon appears and Launch at Login starts off.
 2. Start Transform from Finder while the app is closed. Leave the panel idle for ten seconds. Finder should have no lingering estimate. Verify progress during a large batch.
 3. Approve a scratch folder when prompted. Export twice and check for distinct names without a second prompt.
-4. On a disposable Mac with an older update-enabled build, set Update Access and check for a newer release. Accept it with Transform open. Close the panel and verify the app relaunches in Applications with the newer build. Disconnect and verify a manual check requests access again.
+4. On a disposable Mac with an older update-enabled build, check for a newer release without signing in. Accept it with Transform open. Close the panel and verify the app relaunches in Applications with the newer build. Turn off Check Automatically and verify a manual check still works.

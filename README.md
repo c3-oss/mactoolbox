@@ -65,7 +65,7 @@ The first launch opens the tool catalog. Close the window to keep MacToolbox in 
 
 <img src="docs/screenshots/catalog.png" alt="MacToolbox tool catalog" width="540">
 
-For updates from the private repository, choose **Update Access…** and enter a fine-grained GitHub token limited to **Contents: Read-only** on this repository. MacToolbox saves it in Keychain. **Save and Check** enables daily checks while the app runs. **Check for Updates…** checks immediately. Approve an update to let Sparkle install and relaunch the app after you close any Transform panels. Choose **Disconnect** to stop checking and remove access. Version 0.1 requires a one-time manual upgrade.
+MacToolbox checks daily while running. Use **Check Automatically** to change this or **Check for Updates…** to check immediately. Approve an update to install it after closing any Transform panels. Version 0.3.0 and later use public downloads. If an older build prompts for a GitHub token, install the latest DMG once and revoke any token dedicated to MacToolbox.
 
 ## First transformation
 
@@ -135,7 +135,7 @@ development, image processing, and Finder integration.
 
 Push a tag such as `v0.3.0` after CI passes on main. The release workflow runs CI again,
 builds a universal DMG, checks the mounted app and extension, and publishes the DMG,
-SHA-256 checksums, and signed Sparkle feed in the private repository. For a local package, run `scripts/package.sh`
+SHA-256 checksums, and signed Sparkle feed on GitHub. For a local package, run `scripts/package.sh`
 after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
 
 [Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Guava (08) with monochrome versions for the menu bar and Finder.
@@ -143,4 +143,4 @@ after building Release. Outputs go to `build/dist/`. See [distribution](docs/dis
 
 ## License
 
-This repository is private. No public license has been selected.
+No public license has been selected.
