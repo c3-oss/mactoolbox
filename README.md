@@ -1,6 +1,6 @@
 [![CI](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/ci.yml)
 [![Release](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml/badge.svg)](https://github.com/c3-oss/mactoolbox/actions/workflows/release.yml)
-[![Version](https://img.shields.io/badge/version-v0.2.2-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.2.2)
+[![Version](https://img.shields.io/badge/version-v0.3.0-e74c16?style=flat-square)](https://github.com/c3-oss/mactoolbox/releases/tag/v0.3.0)
 [![macOS][mac-shield]][mac-url]
 [![Swift][swift-shield]][swift-url]
 [![Finder][finder-shield]][finder-url]
@@ -49,7 +49,7 @@ Download the universal DMG from [Releases](https://github.com/c3-oss/mactoolbox/
 Drag MacToolbox to Applications, eject the disk image, and open the app.
 Keep one copy installed. The app supports macOS 14 or later on Apple silicon and Intel.
 
-**Development prereleases use ad hoc signing.** Gatekeeper may block the download because Apple has not notarized it. See [installation notes](docs/release-notes.md) or build locally.
+Regular releases use Developer ID signing and Apple notarization. Development prereleases use ad hoc signing and may be blocked by Gatekeeper. See the [installation notes](docs/release-notes.md).
 
 In Finder, right-click an image and open **Quick Actions**.
 If **MacToolbox Transform** is hidden, choose **Customize** (sometimes under **More**) and
@@ -65,7 +65,7 @@ The first launch opens the tool catalog. Close the window to keep MacToolbox in 
 
 <img src="docs/screenshots/catalog.png" alt="MacToolbox tool catalog" width="540">
 
-For private prereleases, choose **Update Access…** and enter a fine-grained GitHub token limited to **Contents: Read-only** on this repository. MacToolbox saves it in Keychain. **Save and Check** enables daily checks while the app runs. **Check for Updates…** checks immediately. Approve an update to let Sparkle install and relaunch the app after you close any Transform panels. Choose **Disconnect** to stop checking and remove access. Version 0.1 requires a one-time manual upgrade.
+For updates from the private repository, choose **Update Access…** and enter a fine-grained GitHub token limited to **Contents: Read-only** on this repository. MacToolbox saves it in Keychain. **Save and Check** enables daily checks while the app runs. **Check for Updates…** checks immediately. Approve an update to let Sparkle install and relaunch the app after you close any Transform panels. Choose **Disconnect** to stop checking and remove access. Version 0.1 requires a one-time manual upgrade.
 
 ## First transformation
 
@@ -133,9 +133,9 @@ development, image processing, and Finder integration.
 
 ## Releases
 
-Push a tag such as `v0.2.2` after CI passes on main. The release workflow runs CI again,
-builds a universal DMG, checks the mounted app and extension, and publishes a private
-prerelease with SHA-256 checksums. For a local package, run `scripts/package.sh`
+Push a tag such as `v0.3.0` after CI passes on main. The release workflow runs CI again,
+builds a universal DMG, checks the mounted app and extension, and publishes the DMG,
+SHA-256 checksums, and signed Sparkle feed in the private repository. For a local package, run `scripts/package.sh`
 after building Release. Outputs go to `build/dist/`. See [distribution](docs/distribution.md) for update signing and notarization.
 
 [Compare the ten icon concepts](docs/screenshots/concepts.png). The app uses Guava (08) with monochrome versions for the menu bar and Finder.
