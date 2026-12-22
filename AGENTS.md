@@ -8,7 +8,7 @@ Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, f
 - `TransformTests/` creates its own test images.
 
 Run `./build.sh test` and check [the Finder scenarios](docs/testing.md) for integration changes.
-Shared project skills live under `.agents/skills/` and are linked from `.claude/skills/` and `.codex/skills/`.
+Codex reads project skills directly from `.agents/skills/`. Claude uses the `.claude/skills/` symlink to the same directory.
 
 ## Commits
 

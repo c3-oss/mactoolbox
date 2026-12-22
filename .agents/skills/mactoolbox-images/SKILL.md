@@ -1,6 +1,6 @@
 ---
 name: mactoolbox-images
-description: Change MacToolbox image formats, color handling, scaling, compression, or output naming in TransformCore.
+description: Change or verify image formats, orientation, color, metadata, scaling, compression, or output naming in TransformCore.
 ---
 
 Start in `TransformCore/Transform.swift`. For format changes, align Format.available, Photo initialization, the extension activation predicate, and the README. Verify encoding on the target macOS version.
