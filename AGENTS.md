@@ -10,6 +10,13 @@ Read [INTENT.md](INTENT.md) for product decisions. Keep all UI, code comments, f
 Run `./build.sh test` and check [the Finder scenarios](docs/testing.md) for integration changes.
 Codex reads project skills directly from `.agents/skills/`. Claude uses the `.claude/skills/` symlink to the same directory.
 
+## Issues, pull requests and the board
+
+Use the [`project-board`](.agents/skills/project-board/SKILL.md) skill when work
+is asked for, found, started, blocked, handed over or finished. It has the
+format of issues and pull requests, the labels and the cards on the board named
+in `.github/board`. Merge only when the owner says so explicitly.
+
 ## Commits
 
 Use Conventional Commits in US English. Start each subject with a type and an optional scope, such as `feat(finder): support multiple images`. Group changes by logical purpose and commit each group separately.
